@@ -125,9 +125,10 @@
 }
 .ctext__item { --gt: var(--g-title); display: flex; flex-direction: column; gap: var(--gt); }
 .ctext__item > p + p { margin-top: calc(var(--g-par) - var(--gt)); }   /* paragraphs --g-par apart */
-/* the opening block ("The problem", "My role"): title → text 16 (mobile 12), 68 between the chapters (mobile 48) */
-.ctext:not(.cend):not(.coutcome) { gap: var(--g-chap); }
-.ctext:not(.cend):not(.coutcome) .ctext__item { --gt: calc(12px + var(--f) * 4 / 354); }
+/* the opening block ("The problem", "My role") and the WB closing block ("Design library", "Learnings"): title → text 16 (mobile 12),
+   68 between the chapters (mobile 48). The outcome blocks of the other cases keep their own rhythm. */
+.ctext:not(.coutcome) { gap: var(--g-chap); }
+.ctext:not(.coutcome) .ctext__item { --gt: calc(12px + var(--f) * 4 / 354); }
 .ctext p, .clist { font-size: 15px; line-height: 23.5px; letter-spacing: -0.003em; }   /* 15 / 23.5, −0.045px */
 .clist { margin: 0; padding: 0 0 0 22.5px; list-style: disc; }
 
