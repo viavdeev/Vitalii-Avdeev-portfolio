@@ -191,7 +191,7 @@ if ('IntersectionObserver' in window && videos.length) {
     if (near(v)) {
       if (!mediaReady || v.dataset.src) return;        // see 'Loading order'
       attach(v);
-      if (v.paused) {
+      if (v.paused && !v._tapPaused) {      // _tapPaused: the visitor paused it by tapping (tap-pause.js)
         if (v.dataset.follow) lock(v, true);
         v.play().catch(() => {});
       }
@@ -199,7 +199,7 @@ if ('IntersectionObserver' in window && videos.length) {
   };
   // When the browser refuses autoplay (e.g. Safari in Low Power Mode shows a play button), start the visible videos on the
   // first real interaction anywhere on the page (click, tap, key, carousel drag).
-  const unlock = () => videos.forEach((v) => { if (near(v) && v.paused) { attach(v); v.play().catch(() => {}); } });
+  const unlock = () => videos.forEach((v) => { if (near(v) && v.paused && !v._tapPaused) { attach(v); v.play().catch(() => {}); } });
   ['pointerdown', 'touchend', 'keydown'].forEach((e) => window.addEventListener(e, unlock, { passive: true }));
   window.__resync = () => videos.forEach(sync);
 
