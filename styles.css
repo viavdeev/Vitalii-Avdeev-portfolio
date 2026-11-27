@@ -130,9 +130,10 @@ img { display: block; }
   align-items: flex-start;
   overflow-x: auto;
   overflow-y: hidden;
-  /* bleed to the right edge of the viewport, like the Figma frame */
-  margin-right: calc(-1 * var(--pad-x));
-  padding-right: var(--pad-x);
+  /* bleed to both edges of the viewport, like the Figma frame: the first slide still starts at the page padding, but a
+     scrolled slide slides under the screen edge instead of being cut off by a vertical line at the padding */
+  margin-inline: calc(-1 * var(--pad-x));
+  padding-inline: var(--pad-x);
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
