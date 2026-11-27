@@ -23,6 +23,11 @@
   --h2-lh: calc(36px + var(--f) * 8.2 / 354);    /* headings 36 → 44.2 */
   --lead: calc(21px + var(--f) * 4 / 354);       /* Times lead 21 → 25 */
   --lead-lh: calc(24.5px + var(--f) * 4.5 / 354);/* 24.5 → 29 */
+  /* chapter text rhythm, universal for every case (mobile values unchanged, desktop 24): */
+  --g-head: calc(16px + var(--f) * 8 / 354);     /* section title + lead → its body text: 16 → 24 */
+  --g-title: calc(12px + var(--f) * 12 / 354);   /* title → body in the text blocks (problem, role, design library, learnings, outcome): 12 → 24 */
+  --g-par: calc(8px + var(--f) * 16 / 354);      /* paragraph → paragraph inside a chapter: 8 → 24 */
+  --g-small: calc(12px + var(--f) * 4 / 354);    /* WB "Learnings": small sub-headed paragraphs: 12 → 16 */
 }
 /* WB Club (Figma 5944:219447): the content is 1280 wide, 80 between a section heading, figures and in-between text */
 .case--wb { --fg: calc(48px + var(--f) * 32 / 354); }   /* 48 → 80 */
@@ -116,8 +121,8 @@
   gap: calc(48px + var(--f) * 12 / 354);      /* between blocks: 48 → 60 */
   width: min(560px, 100%) !important;
 }
-.ctext__item { display: flex; flex-direction: column; gap: 12px; }
-.ctext__item > p + p { margin-top: -4px; }   /* paragraphs 8 apart */
+.ctext__item { display: flex; flex-direction: column; gap: var(--g-title); }
+.ctext__item > p + p { margin-top: calc(var(--g-par) - var(--g-title)); }   /* paragraphs --g-par apart */
 .ctext p, .clist { font-size: 15px; line-height: 23.5px; letter-spacing: -0.003em; }   /* 15 / 23.5, −0.045px */
 .clist { margin: 0; padding: 0 0 0 22.5px; list-style: disc; }
 
@@ -128,7 +133,7 @@
 /* WB Club: body text wraps like the Figma frame (greedy, see nbsp.py --loose); closing block in 15 / 24.5 with sub-headed learnings, 12 apart */
 .case--wb .cpage p { text-wrap: wrap; }
 .case--wb .cend .ctext__item p { font-size: 15px; line-height: 24.5px; letter-spacing: -0.017em; }
-.case--wb .clearn { gap: 12px; }
+.case--wb .clearn { gap: var(--g-small); }
 
 /* outcome of the other cases, with its thank-you line */
 .coutcome__thanks { display: flex; flex-direction: column; gap: 16px; }
@@ -143,18 +148,17 @@
 .sec__head {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--g-head);
   width: min(560px, 100%);
   align-self: center;
   padding-top: var(--sec-top);
 }
 .sec__title { display: flex; flex-direction: column; gap: 10px; }
-.sec__text { display: flex; flex-direction: column; gap: 8px; }
+.sec__text { display: flex; flex-direction: column; gap: var(--g-par); }
 .sec__mid { width: min(560px, 100%); align-self: center; }   /* a text block between figures: same 560 column as the head */
 .sec__text p { font-size: 15px; line-height: 23.5px; letter-spacing: -0.017em; }   /* 15 / 23.5, −0.255px */
 .case--wb .sec__text p { line-height: 24.5px; }                     /* WB chapters: 15 / 24.5 */
-/* text with sub-headed parts (WB chapter 3): 16 between parts, a Medium sub-heading 2 above its paragraph */
-.sec__text--parts { gap: 16px; }
+/* text with sub-headed parts (WB chapter 3): the same paragraph gap, a Medium sub-heading 2 above its paragraph */
 .sec__part { display: flex; flex-direction: column; gap: 2px; }
 .sec__part h3 { margin: 0; font-size: 15px; line-height: 24.5px; font-weight: 550; letter-spacing: -0.017em; }
 
