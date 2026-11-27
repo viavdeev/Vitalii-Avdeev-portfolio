@@ -25,7 +25,6 @@
   --lead-lh: calc(24.5px + var(--f) * 4.5 / 354);/* 24.5 → 29 */
   /* chapter text rhythm, universal for every case (mobile values unchanged, desktop as below): */
   --g-head: calc(16px + var(--f) * 8 / 354);     /* section title + lead → its body text: 16 → 24 */
-  --g-title: calc(12px + var(--f) * 12 / 354);   /* title → body in the text blocks (problem, role, design library, learnings, outcome): 12 → 24 */
   --g-chap: calc(48px + var(--f) * 20 / 354);    /* between "The problem" / "My role" (and the achievements below): 48 → 68 */
   --g-par: 8px;                                  /* plain paragraph → paragraph inside a chapter (no subtitles): 8 */
   --g-parts: calc(16px + var(--f) * 8 / 354);    /* paragraphs with subtitles (WB chapter 3): 16 → 24 */
@@ -123,12 +122,12 @@
   gap: calc(48px + var(--f) * 12 / 354);      /* between blocks: 48 → 60 */
   width: min(560px, 100%) !important;
 }
-.ctext__item { --gt: var(--g-title); display: flex; flex-direction: column; gap: var(--gt); }
+.ctext__item { display: flex; flex-direction: column; gap: var(--gt); }
 .ctext__item > p + p { margin-top: calc(var(--g-par) - var(--gt)); }   /* paragraphs --g-par apart */
-/* the opening block ("The problem", "My role") and the WB closing block ("Design library", "Learnings"): title → text 16 (mobile 12),
-   68 between the chapters (mobile 48). The outcome blocks of the other cases keep their own rhythm. */
+/* every text block ("The problem", "My role", "Design library", "Learnings", "Outcome"): title → text 16 (mobile 12), and 68 between
+   the chapters (mobile 48). The outcome block is one chapter plus its thank-you line, which keeps its own 60 (mobile 48) gap. */
+.ctext__item { --gt: calc(12px + var(--f) * 4 / 354); }
 .ctext:not(.coutcome) { gap: var(--g-chap); }
-.ctext:not(.coutcome) .ctext__item { --gt: calc(12px + var(--f) * 4 / 354); }
 .ctext p, .clist { font-size: 15px; line-height: 23.5px; letter-spacing: -0.003em; }   /* 15 / 23.5, −0.045px */
 .clist { margin: 0; padding: 0 0 0 22.5px; list-style: disc; }
 
