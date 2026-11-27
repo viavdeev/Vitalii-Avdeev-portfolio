@@ -191,7 +191,7 @@ if ('IntersectionObserver' in window && videos.length) {
     if (near(v)) {
       if (!mediaReady || v.dataset.src) return;        // see 'Loading order'
       attach(v);
-      if (v.paused && !v._tapPaused) {      // _tapPaused: the visitor paused it by tapping (tap-pause.js)
+      if (v.paused && !v._tapPaused) {      // _tapPaused: the visitor is holding it (tap-pause.js)
         if (v.dataset.follow) lock(v, true);
         v.play().catch(() => {});
       }

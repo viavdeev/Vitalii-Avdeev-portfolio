@@ -2,7 +2,7 @@
 (() => {
   const vids = [...document.querySelectorAll('video.lazyv')];
   const hero = document.querySelector('.hero video');
-  const play = (v) => { if (v._tapPaused) return; const p = v.play(); if (p && p.catch) p.catch(() => {}); };   // _tapPaused: paused by a tap (tap-pause.js)
+  const play = (v) => { if (v._tapPaused) return; const p = v.play(); if (p && p.catch) p.catch(() => {}); };   // _tapPaused: held by a press (tap-pause.js)
   // iOS Low Power Mode / data saver refuse autoplay: start on the first touch instead
   const unlock = () => { document.querySelectorAll('video').forEach((v) => { if (v.dataset.visible !== '0' && v.paused && v.src) play(v); }); };
   ['pointerdown', 'touchend', 'keydown'].forEach((e) => window.addEventListener(e, unlock, { once: true, passive: true }));
