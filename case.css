@@ -248,8 +248,7 @@
 .cnotes { display: flex; flex-direction: column; align-items: center; gap: calc(28px + var(--f) * 12 / 354);   /* heading → notes 28 → 40 */
   margin-top: calc(48px + var(--f) * 12 / 354 - var(--gap)); }          /* same distance from "My role" as between text blocks */
 .cnotes > .h2 { width: min(560px, 100%); }
-.notes { --note-ratio: 1 / 1;   /* squared notes (tablet / desktop). Roll back: 1 / 0.8 (the previous proportion), or revert the "squared achievement notes" commit */
-  --ng: calc(12px + var(--f) * 16 / 354); --nw: calc((100% - var(--ng)) / 2);
+.notes { --ng: calc(12px + var(--f) * 16 / 354); --nw: calc((100% - var(--ng)) / 2);
   list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--ng) + 6px) var(--ng); }
 .note {
   --c: #e4d5ff; --tilt: 0deg; --fold: 20px;
@@ -286,7 +285,7 @@
 
 @media (min-width: 744px) {
   .notes { --nw: min(232px, (100% - 2 * var(--ng)) / 3); }
-  .note { min-height: 0; aspect-ratio: var(--note-ratio); padding: 16px 16px 24px; gap: 6px; --fold: 22px; }
+  .note { min-height: 0; aspect-ratio: 1 / 0.8; padding: 16px 16px 24px; gap: 6px; --fold: 22px; }
   .note__k { font-size: 12px; line-height: 15px; }
   .note__t { font-size: 17px; line-height: 20px; }
   .note__b { font-size: 13px; line-height: 18px; }
