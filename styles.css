@@ -116,6 +116,7 @@ img { display: block; }
 .phead__tags  { flex: 1 0 0; min-width: 120px; }
 .phead__years { flex: 1 0 0; min-width: 80px; }
 .phead__link  { flex: 0 0 auto; }      /* the button sits at the right edge (Figma 5982:234046: x 1430, 138 × 28) */
+.project__cta { display: none; margin: 0; }   /* mobile only: the same button under the carousel (the header one is hidden there) */
 .dash-m { display: none; }
 
 /* "View project case" button (Figma 5982:244574 outline, 5982:244733 filled): 1px #53535f outline, 8px radius, 16px side padding,
@@ -287,6 +288,7 @@ video.box { display: block; }
     --pad-top: 8px;
     --pad-bottom: 24px;
     --intro-gap: 10px;
+    --home-top: 120px;     /* hero → first project */
     --section-gap: 92px;   /* between projects, and before the footer */
     --project-gap: 24px;
     --k: 0.416666667; /* 210 / 504 */
@@ -306,16 +308,17 @@ video.box { display: block; }
   .intro__text p { text-indent: 2.1em; }
   .intro__links a { padding-left: 2.1em; }
 
-  /* project header: title + text, then tags and the button; no years (Figma 5988:244800) */
-  .phead { display: flex; flex-direction: column; gap: 12px; }
+  /* project block (Figma 5998:245101): header (title, text 8 apart, tags 8 under them), the carousel 24 below, then the button 24 below that.
+     No years. The button in the header is hidden; the one under the carousel (.project__cta) takes over. */
+  .phead { display: flex; flex-direction: column; gap: 8px; }
   .phead__row { display: flex; }
   .phead__row--1 { flex-direction: column; gap: 8px; }
   .phead__title { flex: none; width: 314px; max-width: 100%; }
   .phead__desc  { flex: none; width: 100%; max-width: none; }
-  .phead__row--2 { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .phead__tags, .phead__link { flex: none; max-width: 100%; }
-  .phead__link { margin-left: 0; }
-  .phead__years { display: none; }
+  .phead__row--2 { flex-direction: column; align-items: flex-start; }
+  .phead__tags { flex: none; max-width: 100%; }
+  .phead__years, .phead__link { display: none; }
+  .project__cta { display: block; }
 }
 
 /* ═════════ Entrance motion (inline script at the end of index.html). The hidden state exists only while <html> has .anim, which an inline script in
@@ -323,6 +326,7 @@ video.box { display: block; }
 .anim .intro__text p:not(.r-in),
 .anim .intro__links a:not(.r-in),
 .anim .phead:not(.r-in),
+.anim .project__cta:not(.r-in),
 .anim .slide:not(.r-in),
 .anim body:not(.case) .footer__links a:not(.r-in),
 .anim body:not(.case) .footer__copy:not(.r-in) { opacity: 0; }   /* home only: the case pages have no footer reveal */
