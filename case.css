@@ -264,11 +264,11 @@
 .notes > .note { width: auto; }
 .notes > .note--7 { grid-column: 1 / -1; justify-self: center; width: var(--nw); }
 .note {
-  --c: #e4d5ff; --tilt: 0deg; --fold: 14px;
+  --c: #e4d5ff; --tilt: 0deg; --fold: 20px;
   --h-rot: 0deg; --h-y: -4px;
   position: relative; box-sizing: border-box; width: var(--nw); min-height: 150px;
   display: flex; flex-direction: column; gap: 6px;
-  padding: 12px;   /* mobile: 12 all round; from 744 the Figma paddings below */
+  padding: 20px 24px 24px 20px;
   color: #242429;
   background: var(--c);
   transform: rotate(var(--tilt));
@@ -299,7 +299,7 @@
 @media (min-width: 744px) {
   .notes { --nw: min(232px, (100% - 2 * var(--ng)) / 3); display: flex; flex-wrap: wrap; justify-content: center; }
   .notes > .note { width: var(--nw); }
-  .note { min-height: 0; aspect-ratio: 1; --fold: 22px; padding: 20px 24px 24px 20px; }   /* square, like the 244 x 244 cards in Figma */
+  .note { min-height: 0; aspect-ratio: 1; --fold: 22px; }   /* square, like the 244 x 244 cards in Figma */
   .note__k { font-size: 13px; line-height: 18px; }
   .note__t { font-size: 17px; line-height: 20px; }
   .note__b { font-size: 13px; line-height: 18px; }
