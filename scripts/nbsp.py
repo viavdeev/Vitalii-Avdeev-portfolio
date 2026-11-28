@@ -7,9 +7,11 @@ Rules (body text only):
   2. function words (every word up to 3 characters: of, to, in, on, at, by, as, or, and, for, is, it, AI ... plus with, from, into,
      onto, upon, over, than, that, this, then, when) stick to the next word - through an article if there is one ("with the core") -
      while the unbreakable chunk stays within MAX_CHAIN characters
-  3. names / fixed phrases never split: Vitalii Avdeev, Mexico City (GMT-6), Download CV, Core team, Web app ...
+  3. names / fixed phrases never split: Vitalii Avdeev, Download CV, Core team, Web app ...
   4. "&" sticks to both neighbours
   5. the last two words of every text run stick together (no one-word last line), but never as a 3-word chain
+Exception: FREE_END classes (the hero location line) wrap word by word - only the function-word rule applies ("in&nbsp;Mexico"),
+there is no fixed phrase and no glued ending.
 """
 import re, sys, pathlib
 NB = "&nbsp;"
@@ -37,8 +39,9 @@ MAX_CHAIN_LARGE = 16                  # headings, hero text and menus (big type)
 LARGE_TAGS = {"h1", "h2", "h3", "h4"}
 LARGE_CLASSES = ("phead__title", "lead", "h1", "h2", "intro__text", "intro__links", "footer__links")
 VOID = {"br", "img", "link", "meta", "source", "input", "hr", "wbr", "track"}
+FREE_END = ("intro__loc",)           # text that wraps word by word: no glued last two words
 PHRASES = [
-    "Vitalii Avdeev", "Mexico City (GMT-6)", "Download CV", "Core team", "Web app",
+    "Vitalii Avdeev", "Download CV", "Core team", "Web app",
     "500K monthly", "2M daily", "Media Art", "Cross-platform,", "WB Club", "2026 Vitalii Avdeev",
     "A/B tests", "A/B tested", "A/B cycles",
 ]
@@ -52,7 +55,7 @@ def is_func(w):
         return False
     return (1 <= len(w) <= 3 and (w.isalpha() or w.isdigit())) or w.lower() in LONG_FUNC
 
-def fix(text, limit=MAX_CHAIN, loose=False):
+def fix(text, limit=MAX_CHAIN, loose=False, free_end=False):
     t = text.replace(NB, " ")            # idempotent: start from plain spaces
     for p in PHRASES:
         t = t.replace(p, p.replace(" ", NB))
@@ -81,7 +84,7 @@ def fix(text, limit=MAX_CHAIN, loose=False):
             join[i] = True
     # 3) never leave a single word alone on the last line - unless that would weld three words into one unbreakable chunk
     #    (text-wrap: pretty covers that case)
-    if n > 2 and (not join[n - 3] or (loose and len(" ".join(tok[n - 3:]).replace(NB, " ")) <= 18)):
+    if n > 2 and not free_end and (not join[n - 3] or (loose and len(" ".join(tok[n - 3:]).replace(NB, " ")) <= 18)):
         join[n - 2] = True   # loose mode: a short 3-word end ("the main perks.") may weld, there is no text-wrap: pretty
     out = tok[0]
     for i in range(1, n):
@@ -106,7 +109,8 @@ def process(body):
                 out.append(txt); continue
             lead = re.match(r"\s*", txt).group(0); trail = re.search(r"\s*$", txt).group(0)
             large = is_large(stack)
-            out.append(lead + fix(txt.strip(), MAX_CHAIN_LARGE if large else MAX_CHAIN, LOOSE and not large) + trail)
+            free = any(c in cls.split() for _, cls in stack for c in FREE_END)
+            out.append(lead + fix(txt.strip(), MAX_CHAIN_LARGE if large else MAX_CHAIN, LOOSE and not large, free) + trail)
             continue
         closing, tag, attrs = m.group(1), m.group(2).lower(), m.group(3)
         out.append(m.group(0))
