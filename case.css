@@ -263,7 +263,7 @@
   --h-rot: 0deg; --h-y: -4px;
   position: relative; box-sizing: border-box; width: var(--nw); min-height: 150px;
   display: flex; flex-direction: column; gap: 6px;
-  padding: 24px 24px 24px 20px;
+  padding: 20px 24px 24px 20px;
   color: #242429;
   background: var(--c);
   transform: rotate(var(--tilt));
@@ -272,15 +272,15 @@
 /* folded corner, bottom right */
 .note.fr { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--fold)), calc(100% - var(--fold)) 100%, 0 100%); }
 .note.fr::after { content: ""; right: 0;
-  background: linear-gradient(315deg, transparent 50%, color-mix(in srgb, var(--c) 86%, #fff) 50%, color-mix(in srgb, var(--c) 76%, #fff) 100%); }
+  background: linear-gradient(315deg, transparent 50%, color-mix(in srgb, var(--c) 68%, #fff) 50%, color-mix(in srgb, var(--c) 54%, #fff) 100%); }
 /* folded corner, bottom left */
 .note.fl { clip-path: polygon(0 0, 100% 0, 100% 100%, var(--fold) 100%, 0 calc(100% - var(--fold))); }
 .note.fl::after { content: ""; left: 0;
-  background: linear-gradient(45deg, transparent 50%, color-mix(in srgb, var(--c) 86%, #fff) 50%, color-mix(in srgb, var(--c) 76%, #fff) 100%); }
+  background: linear-gradient(45deg, transparent 50%, color-mix(in srgb, var(--c) 68%, #fff) 50%, color-mix(in srgb, var(--c) 54%, #fff) 100%); }
 
 .note__k { font-size: 12.5px; line-height: 17px; color: #474752; letter-spacing: 0; }   /* label = body size, regular weight, its own grey (Figma) */
 .note__t { font-size: 15px; line-height: 18px; font-weight: 600; letter-spacing: -0.012em; text-wrap: balance; }
-.note > .note__b { margin-top: 10px; font-size: 12.5px; line-height: 17px; color: #242429; letter-spacing: 0; }   /* smaller type than the Figma 15 / 23.5 keeps the same optical gaps: 6 + 10 */
+.note > .note__b { margin-top: 6px; font-size: 12.5px; line-height: 17px; color: #242429; letter-spacing: 0; }   /* header to text is 12 everywhere: 6 + 6 here, 4 + 8 on desktop */
 
 /* colours, tilt and hover, one set per note */
 .note--1 { --c: #e0d3fc; --tilt: -1.6deg; --h-rot: 0.4deg;  --h-y: -5px; }          /* violet */
