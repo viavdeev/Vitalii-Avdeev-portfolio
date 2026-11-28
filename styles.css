@@ -287,20 +287,24 @@ video.box { display: block; }
     --pad-top: 8px;
     --pad-bottom: 24px;
     --intro-gap: 10px;
-    --section-gap: 80px;
+    --section-gap: 92px;   /* between projects, and before the footer */
     --project-gap: 24px;
     --k: 0.416666667; /* 210 / 504 */
   }
-  /* hero copy and both menus (top and bottom): 25.3 / 35.2, tracking −1%; the 10-space indent is 10 × (0.22em − 0.01em) */
+  /* hero copy and its links: 24.3 / 34.5, tracking −1%; the 10-space indent is 10 × (0.22em − 0.01em). Footer menu: 25.3 / 35.2 */
   .intro { gap: 24px; }
-  .intro__text, .intro__links, .footer__links {
+  .intro__text, .intro__links {
+    font-size: 24.3px;
+    line-height: 34.5px;
+    letter-spacing: -0.01em;
+  }
+  .footer__links {
     font-size: 25.3px;
     line-height: 35.2px;
     letter-spacing: -0.01em;
   }
   .intro__text p { text-indent: 2.1em; }
   .intro__links a { padding-left: 2.1em; }
-  .intro__text .intro__loc { color: inherit; }   /* one colour on mobile (the grey location line is desktop / tablet only) */
 
   /* project header: title + text, then tags and the button; no years (Figma 5988:244800) */
   .phead { display: flex; flex-direction: column; gap: 12px; }
