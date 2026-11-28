@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WB Club (5 parts) — Vitalii Avdeev</title>
+<meta name="description" content="Growing the WB Club subscription from 2.2M to 5.3M members at Wildberries: entry points, one-click purchase, retention and a new VIP tier. Case study by Vitalii Avdeev.">
+<meta property="og:title" content="WB Club — Vitalii Avdeev">
+<meta property="og:description" content="Growing the WB Club subscription from 2.2M to 5.3M members at Wildberries.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://viavdeev.com/wb-club-5-parts">
+<meta property="og:image" content="https://viavdeev.com/assets/img/wb-club/wb-hero-1180.webp?v=515c58b0">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/als-hauss-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=800f1b55">
+<link rel="stylesheet" href="/case.css?v=63fef806">
+<script>
+/* Entrance motion: hide the first screen before first paint (see the inline script at the end of the page). Skipped
+   with reduced motion; removed again if that script has not started within 3 s, so the page never stays blank. */
+(function(){var d=document.documentElement;if(!d.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+d.classList.add('anim');setTimeout(function(){if(!window.__motion)d.classList.remove('anim')},3000)})();
+</script>
+<script>
+/* Analytics opt-out for the site owner: open any page with ?notrack once per browser to stop counting it, ?track to count it again. */
+(function(){try{var q=location.search,s=localStorage;
+if(/[?&]notrack\b/.test(q)){s.setItem('umami.disabled','1');s.setItem('notrack','1')}
+else if(/[?&]track\b/.test(q)){s.removeItem('umami.disabled');s.removeItem('notrack')}}catch(e){}
+window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return null}catch(x){}return e})})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="d7ef0425-1556-4c00-9c58-9a2c73c998ba" data-domains="viavdeev.com,www.viavdeev.com"></script>
+</head>
+<body class="case case--wb">
+<header class="cnav">
+  <a class="cnav__home" href="/" data-ev="Back to home">Vitalii&nbsp;Avdeev</a>
+  <nav class="cnav__links" aria-label="Contacts">
+    <a href="https://www.linkedin.com/in/vitalii-avdeev" target="_blank" rel="noopener" data-umami-event="LinkedIn click" data-umami-event-place="nav">LinkedIn</a>
+    <a href="mailto:vitavdee@gmail.com" data-ev="E-mail click" data-ev-place="nav">E-mail</a>
+    <a class="cnav__cv" href="/Vitalii-Avdeev-Senior-Product-Designer-CV.pdf" target="_blank" rel="noopener" data-umami-event="CV download" data-umami-event-place="nav">Download&nbsp;CV</a>
+  </nav>
+</header>
+<main class="cpage">
+
+<section class="cintro">
+  <div class="cintro__head">
+    <h1 class="h1">Growing the&nbsp;WB&nbsp;Club subscription from&nbsp;2.2M to&nbsp;5.3M members at&nbsp;Wildberries</h1>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Senior Product&nbsp;Designer</dd></div>
+      <div><dt>Company</dt><dd>Wildberries</dd></div>
+      <div><dt>Scope</dt><dd>iOS, Android</dd></div>
+      <div><dt>Duration</dt><dd>May 2025 – Jun&nbsp;2026</dd></div>
+      <div class="meta__team"><dt>Team</dt><dd>5&nbsp;PMs, 2&nbsp;product owners, 2&nbsp;engineering teams, 3&nbsp;analysts; core design&nbsp;team</dd></div>
+      <div class="meta__contrib"><dt>Contributions</dt><dd>2.2M → 5.3M subscribers in a&nbsp;year · New VIP tier for top 1M buyers · 10 product streams, 18 entry&nbsp;points</dd></div>
+    </dl>
+  </div>
+  <div class="hero hero--wb">
+    <img src="/assets/img/wb-hero-poster-2304.webp?v=f1b20932" srcset="/assets/img/wb-hero-poster-1152.webp?v=51b91cca 1152w, /assets/img/wb-hero-poster-1728.webp?v=74cf2433 1728w, /assets/img/wb-hero-poster-2304.webp?v=f1b20932 2304w" sizes="(min-width: 1312px) 1280px, (min-width: 744px) calc(100vw - 32px), calc(100vw - 24px)" width="2304" height="1512" alt="WB Club Shopping and VIP pages on two iPhones" fetchpriority="high" decoding="async">
+    <video class="hero-vid" data-srcs="1152:/assets/video/wb-hero-1152.mp4?v=95079651,1728:/assets/video/wb-hero-1728.mp4?v=a5904b13,2304:/assets/video/wb-hero-2304.mp4?v=66fd4a66" autoplay loop muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  </div>
+</section>
+
+<section class="ctext">
+  <div class="ctext__item"><h2 class="h2">The&nbsp;problem</h2>
+    <p>WB&nbsp;Club is the&nbsp;paid subscription of Wildberries, a&nbsp;marketplace with 150M buyers. Members order more often and spend more, so the&nbsp;business needed the&nbsp;Club to grow: more members, higher conversion to subscription, and more members staying past the&nbsp;trial.</p>
+    <p>When I&nbsp;joined, most buyers never met the&nbsp;Club. It had a&nbsp;few entry points and one outdated page that only ~4%&nbsp;of buyers opened in a&nbsp;month, and buyers who had already decided still had to get through a&nbsp;four-step paywall.</p></div>
+  <div class="ctext__item"><h2 class="h2">My&nbsp;role</h2>
+    <p>I&nbsp;owned the&nbsp;Club’s design end to end: entry points, plan pages, purchase, onboarding, renewal, cancellation and new services, from seller promos to a&nbsp;charity program and partner offers. Every major change was A/B&nbsp;tested with the&nbsp;analysts.</p></div>
+</section>
+
+<section class="cnotes" aria-labelledby="achievements">
+  <h2 class="h2" id="achievements">Achievements</h2>
+  <ul class="notes">
+      <li class="note note--1 fr"><p class="note__k">Growth</p><p class="note__t">2.2M → 5.3M&nbsp;members</p><p class="note__b">The&nbsp;subscription’s audience more than doubled in a&nbsp;year</p></li>
+      <li class="note note--2"><p class="note__k">New landing&nbsp;page</p><p class="note__t">Led by what members&nbsp;value</p><p class="note__b">Redesigned the&nbsp;outdated main tier page so it leads with the&nbsp;perks members use most, ordered by data and&nbsp;research</p></li>
+      <li class="note note--3 fl"><p class="note__k">Discovery</p><p class="note__t">18 entry points across ten&nbsp;streams</p><p class="note__b">Brought the&nbsp;Club from a&nbsp;few entry points to 18, meeting buyers where a&nbsp;benefit matters&nbsp;most</p></li>
+      <li class="note note--4 fr"><p class="note__k">One-click purchase</p><p class="note__t">~31% higher&nbsp;conversion</p><p class="note__b">Replaced the&nbsp;four-step paywall with one-click purchase, raising conversion to&nbsp;subscription</p></li>
+      <li class="note note--5 fl"><p class="note__k">New tier</p><p class="note__t">~37% of the&nbsp;top 1M&nbsp;joined</p><p class="note__b">Launched VIP, a&nbsp;new free tier that the&nbsp;top buyers earn by meeting three monthly spending&nbsp;conditions</p></li>
+      <li class="note note--6"><p class="note__k">Retention</p><p class="note__t">+16% first-month&nbsp;retention</p><p class="note__b">Onboarding, savings, new benefits and offers, plus perks that unlock later; trial-to-paid also rose by&nbsp;4%</p></li>
+      <li class="note note--7 fr"><p class="note__k">Cancellation flow</p><p class="note__t">+7%&nbsp;save&nbsp;rate</p><p class="note__b">Improved the&nbsp;cancellation flow by adding a&nbsp;new freezing step: a&nbsp;pause instead of a&nbsp;goodbye</p></li>
+  </ul>
+</section>
+
+<hr class="cdiv">
+
+<section class="sec sec--1">
+  <div class="sec__head"><div class="sec__title"><h2 class="h2">1.&nbsp;A&nbsp;Club page that&nbsp;leads with&nbsp;what members&nbsp;value</h2><p class="lead">The&nbsp;landing page now&nbsp;opens with&nbsp;the&nbsp;perks buyers use&nbsp;most, in&nbsp;Wildberries’ renewed visual&nbsp;language.</p></div>
+    <div class="sec__text"><p>The&nbsp;Shopping page is where a&nbsp;buyer decides whether the&nbsp;Club is worth it, yet it was outdated, and its order of perks was close to&nbsp;random.</p><p>My key hypothesis was that if the&nbsp;page led with the&nbsp;perks members use most, more visitors would see the&nbsp;value on the&nbsp;first screen and join from it. To find that order, I&nbsp;worked with PMs, analysts and researchers on how often members used each perk and what buyers told us they&nbsp;valued.</p></div></div>
+  <figure class="fig"><div class="fig__media fig__media--composite" style="aspect-ratio:1280/693.49"><img src="/assets/img/wb-club/wb-redesign-2304.webp?v=7ef454d9" srcset="/assets/img/wb-club/wb-redesign-1152.webp?v=0e3431f7 1152w, /assets/img/wb-club/wb-redesign-2304.webp?v=7ef454d9 2304w, /assets/img/wb-club/wb-redesign-3456.webp?v=0b36b57f 3456w" sizes="(min-width: 1312px) 1280px, (min-width: 744px) calc(100vw - 32px), calc(100vw - 24px)" width="3456" height="1873" alt="The old Shopping page next to the redesign: three new screens" loading="lazy" decoding="async"><div class="fig__vid"><video class="lazyv" data-src="/assets/video/wb-club/wb-redesign.mp4?v=b454b014" poster="/assets/img/wb-club/wb-redesign-poster.webp?v=1bcdf5b0" muted loop playsinline preload="none" aria-label="The old Shopping page, scrolling"></video></div></div><figcaption>Fig. 1.1 The&nbsp;Shopping page: the&nbsp;old design (scrolling) and the&nbsp;redesign</figcaption></figure>
+  <div class="sec__text sec__mid"><p>The&nbsp;hard part was a&nbsp;page with many authors. Wildberries had just refreshed its visual guidelines, so I&nbsp;aligned the&nbsp;final design with them round by round, together with art directors, illustrators, UI writers and the&nbsp;core design team, while keeping it recognisably the&nbsp;WB&nbsp;Club. The&nbsp;same structure later became the&nbsp;base for the&nbsp;VIP page (part&nbsp;5).</p></div>
+</section>
+
+<hr class="cdiv">
+
+<section class="sec sec--2">
+  <div class="sec__head"><div class="sec__title"><h2 class="h2">2.&nbsp;Making the&nbsp;WB&nbsp;Club part of&nbsp;every product&nbsp;stream</h2><p class="lead">The&nbsp;benefits became the&nbsp;entry points: 18&nbsp;of&nbsp;them across ten&nbsp;streams.</p></div>
+    <div class="sec__text"><p>Designing entry points across the&nbsp;app rested on my key hypothesis: the&nbsp;Club’s benefits should reach buyers at the&nbsp;moment they matter. Where the&nbsp;Club changes an&nbsp;offer, such as a&nbsp;price, a&nbsp;delivery or a&nbsp;storage period, the&nbsp;entry point shows the&nbsp;real value the&nbsp;buyer would get as a&nbsp;member.</p><p>The&nbsp;approach worked, with one surprise: the&nbsp;best-converting entry point was the&nbsp;simplest one, a&nbsp;toggle on the&nbsp;second step of checkout that shows only the&nbsp;main&nbsp;perks.</p></div></div>
+  <figure class="fig"><div class="fig__media fig__media--crop" style="aspect-ratio:1160/756"><img src="/assets/img/wb-club/wb-1-1-2304.webp?v=eed6572a" srcset="/assets/img/wb-club/wb-1-1-1152.webp?v=5dcd20e7 1152w, /assets/img/wb-club/wb-1-1-2304.webp?v=eed6572a 2304w, /assets/img/wb-club/wb-1-1-3456.webp?v=2346c078 3456w" sizes="(min-width: 1312px) 1280px, (min-width: 744px) calc(100vw - 32px), calc(100vw - 24px)" width="3456" height="2268" alt="Cart checkout" loading="lazy" decoding="async"></div><figcaption>Fig. 2.1 Cart&nbsp;checkout</figcaption></figure>
+  <div class="sec__text sec__mid"><p>Beyond its own page, all the&nbsp;entry points live inside other teams’ screens, so the&nbsp;hard part was earning space there. Each of the&nbsp;ten streams had its own priorities, and every entry point was a&nbsp;negotiation. We worked through it with PMs, researchers, designers and stream stakeholders over many iterations, and validated the&nbsp;results in A/B&nbsp;tests with&nbsp;analysts.</p></div>
+  <figure class="fig"><div class="fig__media fig__media--crop" style="aspect-ratio:1160/756"><img src="/assets/img/wb-club/wb-1-2-2304.webp?v=d9a00c95" srcset="/assets/img/wb-club/wb-1-2-1152.webp?v=c6b3b12a 1152w, /assets/img/wb-club/wb-1-2-2304.webp?v=d9a00c95 2304w, /assets/img/wb-club/wb-1-2-3456.webp?v=6c6f5e94 3456w" sizes="(min-width: 1312px) 1280px, (min-width: 744px) calc(100vw - 32px), calc(100vw - 24px)" width="3456" height="2268" alt="Item page" loading="lazy" decoding="async"></div><figcaption>Fig. 2.2 Item&nbsp;page</figcaption></figure>
+  <figure class="fig"><div class="fig__media fig__media--crop" style="aspect-ratio:1160/756"><img src="/assets/img/wb-club/wb-1-3-2304.webp?v=cf533916" srcset="/assets/img/wb-club/wb-1-3-1152.webp?v=86f4d6a6 1152w, /assets/img/wb-club/wb-1-3-2304.webp?v=cf533916 2304w, /assets/img/wb-club/wb-1-3-3456.webp?v=a59007cf 3456w" sizes="(min-width: 1312px) 1280px, (min-width: 744px) calc(100vw - 32px), calc(100vw - 24px)" width="3456" height="2268" alt="WB Track" loading="lazy" decoding="async"></div><figcaption>Fig. 2.3 WB&nbsp;Track</figcaption></figure>
+</section>
+
+<hr class="cdiv">
+
+<section class="sec sec--3">
+  <div class="sec__head"><div class="sec__title"><h2 class="h2">3.&nbsp;One-click purchase instead of&nbsp;the&nbsp;paywall</h2><p class="lead">Join now&nbsp;subscribes the&nbsp;buyer in&nbsp;one&nbsp;tap,&nbsp;and conversion to&nbsp;subscription rose&nbsp;sharply.</p></div>
+    <div class="sec__text"><p>Working on conversion to subscription with the&nbsp;team, we saw many buyers drop off on the&nbsp;paywall. Plans, price, terms and payment method stood between a&nbsp;buyer who had already decided and the&nbsp;subscription.</p><p>I&nbsp;explored several ways to shorten the&nbsp;flow. My key hypothesis here was that if buyers could join in one tap with their saved payment method, conversion would rise without more early cancellations. After several rounds with product, legal and stakeholders, we tested the&nbsp;idea in A/B&nbsp;cycles, with updated terms and clear joining&nbsp;controls.</p></div></div>
+  <div class="figs2"><figure class="fig"><div class="fig__media fig__media--video" style="aspect-ratio:574/690"><video class="lazyv" data-src="/assets/video/wb-club/wb-2-1.mp4?v=19a191c9" poster="/assets/img/wb-club/wb-2-1-poster.webp?v=5a406d3b" muted loop playsinline preload="none" aria-label="Before: the paywall"></video></div><figcaption>Fig. 3.1 Before: the&nbsp;paywall</figcaption></figure><figure class="fig"><div class="fig__media fig__media--video" style="aspect-ratio:574/690"><video class="lazyv" data-src="/assets/video/wb-club/wb-2-2.mp4?v=522f60f4" poster="/assets/img/wb-club/wb-2-2-poster.webp?v=f078c420" muted loop playsinline preload="none" aria-label="After: one-click purchase"></video></div><figcaption>Fig. 3.2 After: one-click&nbsp;purchase</figcaption></figure></div>
+  <div class="sec__text sec__mid"><p>A&nbsp;failed payment now moves the&nbsp;subscription to an&nbsp;inactive status while the&nbsp;system retries, instead of losing the&nbsp;member. As a&nbsp;result, conversion to subscription rose by ~31% while guardrails stayed in the&nbsp;normal&nbsp;range.</p></div>
+</section>
+
+<hr class="cdiv">
+
+<section class="sec sec--4">
+  <div class="sec__head"><div class="sec__title"><h2 class="h2">4.&nbsp;Give members reasons to&nbsp;stay</h2><p class="lead">Retention ran&nbsp;from the&nbsp;start, alongside&nbsp;growth.</p></div>
+    <div class="sec__text sec__text--parts"><p>Working on retention, I&nbsp;focused on three areas: delivering more value to members, converting trial users into paying ones, and improving the&nbsp;cancellation flow.</p><div class="sec__part"><h3>More value, made&nbsp;visible</h3><p>Members stay when they understand the&nbsp;Club’s value, stay engaged and see the&nbsp;product evolve. A&nbsp;new onboarding introduces the&nbsp;perks right after joining, and a&nbsp;savings widget keeps a&nbsp;running total of what the&nbsp;Club has saved them. I&nbsp;also launched a&nbsp;steady flow of new benefits and partner offers, each announced through notifications, giving members a&nbsp;reason to keep coming&nbsp;back.</p></div><div class="sec__part"><h3>From&nbsp;trial to&nbsp;paid</h3><p>Most members joined with a&nbsp;trial, which made the&nbsp;first full payment the&nbsp;moment of truth: only then could we see how much buyers truly valued the&nbsp;Club. A&nbsp;new delayed-benefit mechanic, which unlocks a&nbsp;perk after one to two months, gave members a&nbsp;concrete reason to stay past the&nbsp;trial and improved trial-to-paid conversion by&nbsp;4%.</p></div></div></div>
+  <div class="figs2"><figure class="fig"><div class="fig__media fig__media--video" style="aspect-ratio:574/690"><video class="lazyv" data-src="/assets/video/wb-club/wb-3-1.mp4?v=1ef2d423" poster="/assets/img/wb-club/wb-3-1-poster.webp?v=0bd38263" muted loop playsinline preload="none" aria-label="Onboarding"></video></div><figcaption>Fig. 4.1&nbsp;Onboarding</figcaption></figure><figure class="fig"><div class="fig__media"><img src="/assets/img/wb-club/wb-3-2-1148.webp?v=155ec3fe" srcset="/assets/img/wb-club/wb-3-2-574.webp?v=9e716eaf 574w, /assets/img/wb-club/wb-3-2-1148.webp?v=155ec3fe 1148w, /assets/img/wb-club/wb-3-2-1722.webp?v=66a1a866 1722w" sizes="(min-width: 1312px) 634px, (min-width: 744px) calc(50vw - 23px), calc(100vw - 24px)" width="1722" height="2070" alt="Savings widget" loading="lazy" decoding="async"></div><figcaption>Fig. 4.2 Savings&nbsp;widget</figcaption></figure></div>
+  <figure class="fig"><div class="fig__media fig__media--video" style="aspect-ratio:1160/720"><video class="lazyv" data-src="/assets/video/wb-club/wb-3-3.mp4?v=e8405242" poster="/assets/img/wb-club/wb-3-3-poster.webp?v=0a51447d" muted loop playsinline preload="none" aria-label="Membership benefits"></video></div><figcaption>Fig. 4.3 Membership&nbsp;benefits</figcaption></figure>
+  <div class="sec__text sec__text--parts sec__mid"><div class="sec__part"><h3>A&nbsp;pause instead of&nbsp;a&nbsp;goodbye</h3><p>Freezing, a&nbsp;new step in the&nbsp;five-step cancellation flow, lets members who are about to leave put the&nbsp;Club on hold instead. It raised the&nbsp;save rate by&nbsp;7%.</p></div><p>Over the&nbsp;year, first-month retention grew by&nbsp;16%.</p></div>
+  <figure class="fig"><div class="fig__media"><img src="/assets/img/wb-club/wb-3-4-2320.webp?v=f781f80c" srcset="/assets/img/wb-club/wb-3-4-1160.webp?v=e0a1bfd1 1160w, /assets/img/wb-club/wb-3-4-2320.webp?v=f781f80c 2320w, /assets/img/wb-club/wb-3-4-3480.webp?v=fed8db7c 3480w" sizes="(min-width: 1312px) 1280px, (min-width: 744px) calc(100vw - 32px), calc(100vw - 24px)" width="3480" height="1904" alt="Cancellation flow" loading="lazy" decoding="async"></div><figcaption>Fig. 4.4 Cancellation&nbsp;flow</figcaption></figure>
+</section>
+
+<hr class="cdiv">
+
+<section class="sec sec--5">
+  <div class="sec__head"><div class="sec__title"><h2 class="h2">5.&nbsp;A&nbsp;new&nbsp;tier for&nbsp;the&nbsp;top buyers</h2><p class="lead">VIP gives the&nbsp;top&nbsp;1M buyers a&nbsp;free tier they keep by&nbsp;staying active.</p></div>
+    <div class="sec__text"><p>Once the&nbsp;Shopping tier was growing, the&nbsp;next question was the&nbsp;buyers who matter most to the&nbsp;marketplace: the&nbsp;top 1M by spend. Instead of selling them another subscription, we designed a&nbsp;tier they earn for&nbsp;free.</p><p>The&nbsp;key hypothesis was that if they could earn it through what they already do, they would join with no price barrier, and keeping the&nbsp;status each month would grow their spending power on the&nbsp;platform.</p><p>VIP renews as long as members meet three conditions on spending and pickups, so staying in becomes a&nbsp;small game they want to keep&nbsp;winning.</p></div></div>
+  <div class="figs2"><figure class="fig"><div class="fig__media fig__media--video" style="aspect-ratio:574/690"><video class="lazyv" data-src="/assets/video/wb-club/wb-4-1.mp4?v=cdb23ed0" poster="/assets/img/wb-club/wb-4-1-poster.webp?v=06b47aaf" muted loop playsinline preload="none" aria-label="VIP activation"></video></div><figcaption>Fig. 5.1 VIP&nbsp;activation</figcaption></figure><figure class="fig"><div class="fig__media"><img src="/assets/img/wb-club/wb-4-2-1148.webp?v=6326ea2b" srcset="/assets/img/wb-club/wb-4-2-574.webp?v=238dec54 574w, /assets/img/wb-club/wb-4-2-1148.webp?v=6326ea2b 1148w, /assets/img/wb-club/wb-4-2-1722.webp?v=1e07df74 1722w" sizes="(min-width: 1312px) 634px, (min-width: 744px) calc(50vw - 23px), calc(100vw - 24px)" width="1722" height="2070" alt="VIP QR code" loading="lazy" decoding="async"></div><figcaption>Fig. 5.2 VIP QR&nbsp;code</figcaption></figure></div>
+  <div class="sec__text sec__mid"><p>The&nbsp;hard part was getting this segment to join at all. We invited them through notifications and promotions, and switched all 18 Club entry points to offer VIP instead of Shopping to buyers who met the&nbsp;conditions.</p><p>Its stronger benefits also give the&nbsp;~2M buyers close to qualifying a&nbsp;reason to reach it. As a&nbsp;result, about 37% of the&nbsp;top buyers joined in its first&nbsp;year.</p></div>
+  <figure class="fig"><div class="fig__media"><img src="/assets/img/wb-club/wb-4-3-2320.webp?v=9a0500ab" srcset="/assets/img/wb-club/wb-4-3-1160.webp?v=58acf044 1160w, /assets/img/wb-club/wb-4-3-2320.webp?v=9a0500ab 2320w, /assets/img/wb-club/wb-4-3-3480.webp?v=a01c40d3 3480w" sizes="(min-width: 1312px) 1280px, (min-width: 744px) calc(100vw - 32px), calc(100vw - 24px)" width="3480" height="2268" alt="Priority order benefit placed at checkout" loading="lazy" decoding="async"></div><figcaption>Fig. 5.3 Priority order benefit placed at&nbsp;checkout</figcaption></figure>
+</section>
+
+<hr class="cdiv">
+
+<section class="ctext cend">
+  <div class="ctext__item"><h2 class="h2">Design library</h2>
+    <p>I&nbsp;built the&nbsp;Club’s components on the&nbsp;core design system, refining each with the&nbsp;core team round after round until it fit and still felt like the&nbsp;WB&nbsp;Club. Collaborating with illustrators and UI writers, I&nbsp;kept the&nbsp;visuals and tone of voice consistent with the&nbsp;app. One set now covers ten streams, both plans and eight&nbsp;statuses.</p></div>
+  <div class="ctext__item"><h2 class="h2">Learnings</h2>
+    <div class="clearn">
+      <div class="sec__part"><h3>Distribution beats a&nbsp;better page</h3><p>The&nbsp;redesigned page mattered, but the&nbsp;Club grew fastest once its benefits showed up where buyers already were: cart, item page,&nbsp;orders.</p></div>
+      <div class="sec__part"><h3>Sometimes the&nbsp;best fix&nbsp;for&nbsp;a&nbsp;step is&nbsp;removing it</h3><p>We didn’t redesign the&nbsp;paywall; we replaced it with one tap and turned legal’s requirement into a&nbsp;single line under the&nbsp;button.</p></div>
+      <div class="sec__part"><h3>In&nbsp;a&nbsp;product that&nbsp;lives in&nbsp;other teams’ screens, design is&nbsp;negotiation</h3><p>Each of the&nbsp;ten streams agreed to an&nbsp;entry point once it saw what the&nbsp;Club gave its own buyers, not what it gave the&nbsp;Club.</p></div>
+      <div class="sec__part"><h3>Eligible doesn’t mean&nbsp;joined</h3><p>Even a&nbsp;free tier needed an&nbsp;invitation plan; the&nbsp;top buyers came in through notifications and entry points that spoke to them as&nbsp;VIP.</p></div>
+    </div></div>
+</section>
+
+<footer class="footer cfooter">
+  <nav class="footer__links" aria-label="Elsewhere">
+    <a href="mailto:vitavdee@gmail.com" data-ev="E-mail click" data-ev-place="footer">E-mail</a>
+    <a href="https://t.me/viavdeev" target="_blank" rel="noopener" data-umami-event="Telegram click" data-umami-event-place="footer">Telegram</a>
+    <a href="https://www.are.na/vitalii-avdeev/channels" target="_blank" rel="noopener" data-umami-event="Are.na click" data-umami-event-place="footer">Are.na</a>
+  </nav>
+  <p class="footer__copy"><span>©</span><span>2026 Vitalii&nbsp;Avdeev</span></p>
+</footer>
+
+</main>
+<script id="case-motion">
+// Entrance motion for the case pages: only the first screen, only on load (title line by line, then the meta, then the
+// cover). Same motion as the home hero (linear.app): opacity 0 + blur(10px) + translateY(20%) → rest, ~1 s,
+// ease-out-quad, 100 ms apart. The cover never fades in empty: it waits until its image (or the video's poster) is
+// downloaded and decoded, 1.5 s at most. Inlined at the end of each case page by scripts/inject-case-motion.py
+// (an inline script runs immediately; a separate file would be one more request in front of the first screen).
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains('anim')) return;
+  window.__motion = 1;
+  const EASE = 'cubic-bezier(0.25, 0.46, 0.45, 0.94)', STEP = 100;
+  const reveal = (el, { delay = 0, blur = 10, shift = '20%', dur = 1000 } = {}) => {
+    el.classList.add('r-in');
+    const from = { opacity: 0, transform: `translateY(${shift})` }, to = { opacity: 1, transform: 'translateY(0)' };
+    if (blur) { from.filter = `blur(${blur}px)`; to.filter = 'blur(0px)'; }
+    return el.animate([from, to], { duration: dur, delay, easing: EASE, fill: 'backwards' });
+  };
+  // Split the title into its visual lines for the animation, and put the original markup back afterwards.
+  const splitLines = (el) => {
+    const node = el.firstChild;
+    if (!node || node.nodeType !== 3 || el.childNodes.length !== 1) return null;
+    const text = node.nodeValue, range = document.createRange(), lines = [];
+    let top = null, start = 0;
+    for (let i = 0; i < text.length; i++) {
+      if (/\s/.test(text[i]) && text[i] !== ' ') continue;
+      range.setStart(node, i); range.setEnd(node, i + 1);
+      const r = range.getClientRects()[0];
+      if (!r) continue;
+      if (top === null) top = r.top;
+      else if (r.top - top > r.height / 2) { lines.push(text.slice(start, i)); start = i; top = r.top; }
+    }
+    lines.push(text.slice(start));
+    const html = el.innerHTML;
+    el.textContent = '';
+    const spans = lines.map((t) => { const s = document.createElement('span'); s.className = 'ln'; s.textContent = t; el.appendChild(s); return s; });
+    return { spans, restore: () => { el.innerHTML = html; } };
+  };
+  const settled = (p) => p.then(() => {}, () => {});
+  const imgReady = (img) => settled(img.decode ? img.decode() : new Promise((r) => { if (img.complete) r(); else img.onload = img.onerror = r; }));
+  const coverReady = (hero) => {
+    const waits = [...hero.querySelectorAll('img')].map(imgReady);
+    hero.querySelectorAll('video[poster]').forEach((v) => { const i = new Image(); i.src = v.poster; waits.push(imgReady(i)); });
+    return Promise.all(waits);
+  };
+
+  const start = () => {
+    const t0 = performance.now();
+    const h1 = document.querySelector('.cintro .h1');
+    const anims = [];
+    let n = 1, restore = null;
+    if (h1) {
+      const sp = splitLines(h1);
+      if (sp) { h1.classList.add('r-in'); sp.spans.forEach((s, i) => anims.push(reveal(s, { delay: i * STEP }))); n = sp.spans.length; restore = sp.restore; }
+      else anims.push(reveal(h1));
+    }
+    const metaStart = n * STEP;
+    const rows = [];
+    document.querySelectorAll('.cintro .meta > div').forEach((d) => {
+      const top = Math.round(d.getBoundingClientRect().top);
+      let k = rows.indexOf(top); if (k < 0) { rows.push(top); k = rows.length - 1; }
+      reveal(d, { delay: metaStart + k * STEP, blur: 6, shift: '8px' });
+    });
+    const hero = document.querySelector('.cintro > .hero');
+    if (hero) {
+      const due = metaStart + rows.length * STEP + 100;
+      Promise.race([coverReady(hero), new Promise((r) => setTimeout(r, 1500))]).then(() => {
+        reveal(hero, { delay: Math.max(0, due - (performance.now() - t0)), blur: 0, shift: '24px', dur: 1100 });
+      });
+    }
+    if (restore) {
+      let done = false;
+      const back = () => { if (done) return; done = true; anims.forEach((a) => { try { a.finish(); } catch (e) {} }); restore(); removeEventListener('resize', back); };
+      Promise.all(anims.map((a) => a.finished)).then(back, back);
+      addEventListener('resize', back);
+    }
+  };
+  const fontReady = document.fonts && document.fonts.load
+    ? Promise.race([document.fonts.load('550 33px "ALS Hauss"'), new Promise((r) => setTimeout(r, 1200))])
+    : Promise.resolve();
+  const whenVisible = () => new Promise((r) => {
+    if (!document.hidden) return r();
+    const on = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', on); r(); } };
+    document.addEventListener('visibilitychange', on);
+  });
+  fontReady.then(whenVisible).then(() => requestAnimationFrame(start)).catch(() => root.classList.remove('anim'));
+})();
+</script>
+<script src="/tap-pause.js?v=f7459f66" defer></script>
+<script src="/analytics.js?v=9492ce8f" defer></script>
+<script src="/case.js?v=c5f77bcf" defer></script>
+</body>
+</html>

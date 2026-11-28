@@ -198,6 +198,11 @@
 .fig__media--video { position: relative; }
 .fig__media--video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .fig__media--crop img { height: 100%; object-fit: cover; }
+/* picture with a live screen: the static picture (Figma 6032:276200, 1280 x 693.49) with the old phone screen left empty, and the video
+   sitting exactly in that hole (149.68 / 163.5, 183.54 x 397.21, radius 16.27 - all in % of the picture) */
+.fig__media--composite img { height: 100%; object-fit: cover; }
+.fig__vid { position: absolute; left: 11.6936%; top: 23.5770%; width: 14.3394%; height: 57.2777%; border-radius: 8.864% / 4.096%; overflow: hidden; background: #f6f6f9; }
+.fig__vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* ───────── Footer: 80px of air above it on desktop (Figma), on top of the 100 block gap; the same type as on the home page ───────── */
 .cfooter { margin-top: calc(var(--f) * 80 / 354); }  /* 0 → 80 */
