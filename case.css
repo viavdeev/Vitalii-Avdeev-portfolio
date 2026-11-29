@@ -20,9 +20,9 @@
   --fg: calc(24px + var(--f) * 16 / 354);        /* section heading → figure, between figures: 24 → 40 */
   --title: calc(28px + var(--f) * 5.5 / 354);    /* titles 28 → 33.5 */
   --title-lh: calc(37px + var(--f) * 9.2 / 354); /* page title 37 → 46.2 */
-  --h2-lh: calc(36px + var(--f) * 8.2 / 354);    /* headings 36 → 44.2 */
+  --h2-lh: calc(36px + var(--f) * 7.2 / 354);    /* headings 36 → 43.2 (Figma 6041:280676) */
   --lead: calc(21px + var(--f) * 4 / 354);       /* Times lead 21 → 25 */
-  --lead-lh: calc(24.5px + var(--f) * 4.5 / 354);/* 24.5 → 29 */
+  --lead-lh: calc(24.5px + var(--f) * 6.5 / 354);/* 24.5 → 31 (Figma 6041:280676) */
   /* chapter text rhythm, universal for every case (mobile values unchanged, desktop as below): */
   --g-head: calc(16px + var(--f) * 8 / 354);     /* section title + lead → its body text: 16 → 24 */
   --g-chap: calc(48px + var(--f) * 20 / 354);    /* between "The problem" / "My role" (and the achievements below): 48 → 68 */
@@ -215,6 +215,7 @@
 
 /* ═════════ ≥744: desktop layout ═════════ */
 @media (min-width: 744px) {
+  .h2 { letter-spacing: -0.017em; }   /* chapter headings on desktop: −0.5695px at 33.5 (Figma 6041:280676); the page title (.h1) keeps −0.021em */
   .meta { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   .meta__team, .meta__contrib { grid-column: span 2; }
   .meta__team dd { max-width: 328px; }
