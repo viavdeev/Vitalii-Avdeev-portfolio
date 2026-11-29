@@ -2,10 +2,14 @@
    Case study pages (all five). Built on styles.css (fonts, colours, footer).
    Source of truth: the WB Club desktop frame, Figma 5872:502740 (1600 wide):
      title + meta 720, cover 1280, text column 560, figures 1160, dividers full width.
-   Type: ALS Hauss Medium titles 33.5 (title 46.2 / headings 44.2, tracking −2.1%),
-         Times leads 25 / 29, body 15 / 23.5, small 13 / 19.
-   Mobile (390) uses the scale rates of the previous case design: titles × 0.84
-   (33.5 → 28), leads × 0.84 (25 → 21), gaps × ~0.65; body text keeps 15 / 24.
+   Type (desktop, Figma 6052:299453), ALS Hauss unless noted:
+         hero title 40 / 51.7 Medium, −1.3%;  chapter heading 40 / 49.7 Medium, −1.3%, with its number ("01.") above it in grey
+         (same size, 8 gap);  chapter lead, Times New Roman 25 / 32.7, 0;  body sub-heading 15 / 23.5 Medium, −0.3%;
+         body 15 / 23.5, −0.3%;  captions 13 / 19;  dividers as wide as the 1280 content.
+         All of it lives in the tokens below (--title, --title-lh, --h2-lh, --lead, --lead-lh, --body-lh, ...) and in the
+         .h1 / .h2 / .h2__n / .lead / .h3 styles, so every case page picks it up from here.
+   Mobile (390) uses the scale rates of the previous case design: titles 28 / 37 (headings 36), leads 21 / 24.5,
+   gaps × ~0.65; body text keeps 15 / 23.5.
    Between 390 and 744 every size and gap interpolates linearly to its desktop value
    (f = (100vw − 390px) / 354), so there are no jumps; from 744 the desktop values hold
    and the columns shrink fluidly when the window is narrower than they are.
@@ -18,14 +22,18 @@
   --gap: calc(64px + var(--f) * 36 / 354);       /* between blocks, around dividers: 64 → 100 */
   --sec-top: calc(16px + var(--f) * 16 / 354);   /* extra air above a section heading: 16 → 32 */
   --fg: calc(24px + var(--f) * 16 / 354);        /* section heading → figure, between figures: 24 → 40 */
-  --title: calc(28px + var(--f) * 5.5 / 354);    /* titles 28 → 33.5 */
-  --title-lh: calc(37px + var(--f) * 9.2 / 354); /* page title 37 → 46.2 */
-  --h2-lh: calc(36px + var(--f) * 7.2 / 354);    /* headings 36 → 43.2 (Figma 6041:280676) */
+  --title: calc(28px + var(--f) * 12 / 354);     /* hero title and chapter headings 28 → 40 (Figma 6052:299453) */
+  --title-lh: calc(37px + var(--f) * 14.7 / 354);/* hero title 37 → 51.7 */
+  --h2-lh: calc(36px + var(--f) * 13.7 / 354);   /* chapter headings, and the number above them: 36 → 49.7 */
+  --title-ls: -0.013em;                          /* −1.3%: hero title, chapter headings and numbers (−0.52px at 40) */
+  --h2-num-gap: 8px;                             /* chapter number → heading */
   --lead: calc(21px + var(--f) * 4 / 354);       /* Times lead 21 → 25 */
-  --lead-lh: calc(24.5px + var(--f) * 6.5 / 354);/* 24.5 → 31 (Figma 6041:280676) */
+  --lead-lh: calc(24.5px + var(--f) * 8.2 / 354);/* 24.5 → 32.7 */
+  --body-lh: 23.5px;                             /* body text and body sub-headings: 15 / 23.5, tracking −0.3% */
+  --body-ls: -0.003em;
   /* chapter text rhythm, universal for every case (mobile values unchanged, desktop as below): */
   --g-head: calc(16px + var(--f) * 8 / 354);     /* section title + lead → its body text: 16 → 24 */
-  --g-chap: calc(48px + var(--f) * 20 / 354);    /* between "The problem" / "My role" (and the achievements below): 48 → 68 */
+  --g-chap: calc(48px + var(--f) * 12 / 354);    /* between "The problem" / "My role" (and the achievements below): 48 → 60 */
   --g-par: 8px;                                  /* plain paragraph → paragraph inside a chapter (no subtitles): 8 */
   --g-parts: calc(16px + var(--f) * 8 / 354);    /* paragraphs with subtitles (WB chapter 3): 16 → 24 */
   --g-small: calc(12px + var(--f) * 4 / 354);    /* WB "Learnings": small sub-headed paragraphs: 12 → 16 */
@@ -42,9 +50,11 @@
   overflow-x: clip;
 }
 .cpage > * { width: min(1160px, 100%); }
-.cpage > .cfooter, .cpage > .cdiv { width: 100%; }
+.cpage > .cfooter { width: 100%; }
+.cpage > .cdiv { width: min(1280px, 100%); }   /* dividers are as wide as the 1280 content */
 .case--wb .cpage > * { width: min(1280px, 100%); }
-.case--wb .cpage > .cfooter, .case--wb .cpage > .cdiv { width: 100%; }
+.case--wb .cpage > .cfooter { width: 100%; }
+.case--wb .cpage > .cdiv { width: min(1280px, 100%); }
 
 /* ───────── Top bar: ALS Hauss 15 / 17, tracking −1.7% ───────── */
 .cnav {
@@ -73,16 +83,18 @@
   font-family: var(--sans);
   font-weight: 550;                    /* ALS Hauss Medium */
   font-size: var(--title);
-  letter-spacing: -0.021em;            /* −0.7035px at 33.5 */
+  letter-spacing: var(--title-ls);
 }
 .h1 { line-height: var(--title-lh); }
 .h2 { line-height: var(--h2-lh); }
+.h2__n { display: block; margin-bottom: var(--h2-num-gap); color: var(--ink-2); }   /* chapter number "01." above the heading: same type, grey */
 .lead {
   font-family: var(--serif);
   font-size: var(--lead);
   line-height: var(--lead-lh);
-  letter-spacing: -0.004em;            /* −0.1px at 25 */
+  letter-spacing: 0;
 }
+.h3, .sec__part h3 { margin: 0; font-size: 15px; line-height: var(--body-lh); font-weight: 550; letter-spacing: var(--body-ls); }   /* body sub-heading: the body, Medium */
 .cpage p { margin: 0; text-wrap: pretty; }   /* pretty: no one-word last lines, without welding words together */
 .cpage b { font-weight: 550; }
 
@@ -128,16 +140,14 @@
    the chapters (mobile 48). The outcome block is one chapter plus its thank-you line, which keeps its own 60 (mobile 48) gap. */
 .ctext__item { --gt: calc(12px + var(--f) * 4 / 354); }
 .ctext:not(.coutcome) { gap: var(--g-chap); }
-.ctext p, .clist { font-size: 15px; line-height: 23.5px; letter-spacing: -0.003em; }   /* 15 / 23.5, −0.045px */
+.ctext p, .clist { font-size: 15px; line-height: var(--body-lh); letter-spacing: var(--body-ls); }   /* 15 / 23.5, −0.3% */
 .clist { margin: 0; padding: 0 0 0 22.5px; list-style: disc; }
 
-/* closing block (Design library, Learnings): 13 / 19 in the Figma frame */
-.cend .ctext__item p { font-size: 13px; line-height: 19px; letter-spacing: 0; }
+/* closing block (Design library, Learnings): body type like everywhere else */
 .cend .ctext__item > p { max-width: 520px; }   /* Design library paragraph: 520; learnings use the full 560 */
 .clearn { display: flex; flex-direction: column; gap: 19px; }   /* one empty line between learnings */
 /* WB Club: body text wraps like the Figma frame (greedy, see nbsp.py --loose); closing block in 15 / 24.5 with sub-headed learnings, 12 apart */
 .case--wb .cpage p { text-wrap: wrap; }
-.case--wb .cend .ctext__item p { font-size: 15px; line-height: 24.5px; letter-spacing: -0.017em; }
 .case--wb .clearn { gap: var(--g-small); }
 
 /* outcome of the other cases, with its thank-you line */
@@ -161,12 +171,10 @@
 .sec__title { display: flex; flex-direction: column; gap: 10px; }
 .sec__text { display: flex; flex-direction: column; gap: var(--g-par); }
 .sec__mid { width: min(560px, 100%); align-self: center; }   /* a text block between figures: same 560 column as the head */
-.sec__text p { font-size: 15px; line-height: 23.5px; letter-spacing: -0.017em; }   /* 15 / 23.5, −0.255px */
-.case--wb .sec__text p { line-height: 24.5px; }                     /* WB chapters: 15 / 24.5 */
+.sec__text p { font-size: 15px; line-height: var(--body-lh); letter-spacing: var(--body-ls); }   /* 15 / 23.5, −0.3% */
 /* text with sub-headed parts (WB chapter 3): 24 between parts, a Medium sub-heading 2 above its paragraph */
 .sec__text--parts { gap: var(--g-parts); }
 .sec__part { display: flex; flex-direction: column; gap: 2px; }
-.sec__part h3 { margin: 0; font-size: 15px; line-height: 24.5px; font-weight: 550; letter-spacing: -0.017em; }
 
 /* figures */
 .figs2 { display: flex; flex-direction: column; gap: var(--fg); }
@@ -215,7 +223,6 @@
 
 /* ═════════ ≥744: desktop layout ═════════ */
 @media (min-width: 744px) {
-  .h2 { letter-spacing: -0.017em; }   /* chapter headings on desktop: −0.5695px at 33.5 (Figma 6041:280676); the page title (.h1) keeps −0.021em */
   .meta { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   .meta__team, .meta__contrib { grid-column: span 2; }
   .meta__team dd { max-width: 328px; }

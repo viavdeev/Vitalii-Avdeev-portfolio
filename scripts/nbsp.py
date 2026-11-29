@@ -130,5 +130,7 @@ def process(body):
 
 body = process(body)
 out = re.sub(r"\x00(\d+)\x00", lambda m: _blocks[int(m.group(1))], head + sep + body)
+# Figma line breaks that the rules above would glue (the WB hero title breaks after "from", 2 lines at 40 px):
+out = out.replace("subscription from&nbsp;2.2M", "subscription from 2.2M")
 path.write_text(out, encoding="utf-8")
 print("ok:", body.count(NB), "non-breaking spaces")
