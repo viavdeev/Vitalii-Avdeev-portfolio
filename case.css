@@ -171,6 +171,7 @@
 .sec__title { display: flex; flex-direction: column; gap: 10px; }
 .sec__text { display: flex; flex-direction: column; gap: var(--g-par); }
 .sec__mid { width: min(560px, 100%); align-self: center; }   /* a text block between figures: same 560 column as the head */
+.sec__mid--air { margin-block: calc(24px + var(--f) * 16 / 354); }   /* a text block between figures with the WB case's air (--fg 48 → 80) on a case whose --fg is 24 → 40 */
 .sec__text p { font-size: 15px; line-height: var(--body-lh); letter-spacing: var(--body-ls); }   /* 15 / 23.5, −0.3% */
 /* text with sub-headed parts (WB chapter 3): 24 between parts, a Medium sub-heading 2 above its paragraph */
 .sec__text--parts { gap: var(--g-parts); }
