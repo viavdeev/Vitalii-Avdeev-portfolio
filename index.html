@@ -12,7 +12,10 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/als-hauss-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=800f1b55">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&display=swap">
+<link rel="stylesheet" href="/styles.css?v=e6c4f6a3">
 <script>
 /* Entrance motion: hide the animated elements before first paint (see the inline script at the end of <body>). Skipped with reduced motion; removed
    again if the motion script has not started within 3 s, so the page never stays blank. */
@@ -36,12 +39,15 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
   <!-- Intro -->
   <header class="intro">
     <div class="intro__text">
-      <p>Vitalii&nbsp;Avdeev is&nbsp;a&nbsp;product designer connecting strategic vision with&nbsp;thoughtful interaction and&nbsp;visual craft. Across domains, he&nbsp;brings a&nbsp;broad perspective to&nbsp;complex challenges, using research, system thinking, and&nbsp;AI to&nbsp;accelerate exploration and&nbsp;create clear, coherent digital&nbsp;experiences.</p>
-      <p class="intro__loc">Currently based in&nbsp;Mexico City (GMT-6).</p>
+      <p>Vitalii&nbsp;Avdeev is a&nbsp;product designer connecting strategic vision with thoughtful interaction and visual craft. Across domains, he brings a&nbsp;broad perspective to complex challenges, using research, system thinking, and AI to accelerate exploration and create clear, coherent digital&nbsp;experiences. <span class="intro__loc">Based in&nbsp;Mexico City, MX (GMT-6)</span></p>
     </div>
     <nav class="intro__links" aria-label="Contacts">
       <a href="https://www.linkedin.com/in/vitalii-avdeev" target="_blank" rel="noopener" data-umami-event="LinkedIn click" data-umami-event-place="intro">LinkedIn</a>
-      <a href="mailto:vitavdee@gmail.com" data-ev="E-mail click" data-ev-place="intro">E-mail</a>
+      <div class="mailrow">
+        <a href="mailto:vitavdee@gmail.com" data-ev="E-mail click" data-ev-place="intro">E-Mail</a>
+        <button type="button" class="copy" data-copy="vitavdee@gmail.com" data-umami-event="E-mail copy" data-umami-event-place="intro" aria-label="Copy e-mail address"><span class="copy__ic" aria-hidden="true"><svg class="i-copy" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12.4327 1C14.1268 1.00004 15.4999 2.37326 15.5 4.06725V8.78669C15.4999 10.4807 14.1268 11.8539 12.4327 11.8539H12.3539V11.9327C12.3539 13.6268 10.9807 14.9999 9.28669 15H4.56725C2.87326 14.9999 1.50004 13.6268 1.5 11.9327V7.21331C1.50012 5.51937 2.87331 4.14618 4.56725 4.14606H4.64606V4.06725C4.64618 2.37331 6.01937 1.00012 7.71331 1H12.4327ZM4.56725 5.56182C3.65521 5.56194 2.91588 6.30127 2.91576 7.21331V11.9327C2.9158 12.8449 3.65516 13.5841 4.56725 13.5842H9.28669C10.1988 13.5842 10.9381 12.8449 10.9382 11.9327V7.21331C10.9381 6.30125 10.1988 5.5619 9.28669 5.56182H4.56725ZM7.71331 2.41576C6.80127 2.41589 6.06195 3.15521 6.06182 4.06725V4.14606H9.28669C10.9807 4.14614 12.3538 5.51935 12.3539 7.21331V10.4382H12.4327C13.3449 10.4381 14.0842 9.69881 14.0842 8.78669V4.06725C14.0841 3.15516 13.3449 2.4158 12.4327 2.41576H7.71331Z"/></svg><svg class="i-ok" viewBox="0 0 16 16"><path fill="currentColor" d="M12.593 3.32745C12.9645 2.9189 13.5971 2.88846 14.0058 3.25974C14.4143 3.63117 14.4447 4.26385 14.0735 4.6725L7.87688 11.4889C7.23684 12.1928 6.13829 12.2187 5.46542 11.5462L2.62623 8.70701C2.2357 8.31648 2.2357 7.68347 2.62623 7.29294C2.99225 6.92696 3.57136 6.90386 3.96412 7.22393L4.04029 7.29294L6.63143 9.88409L12.593 3.32745Z"/></svg></span><span class="copy__lbl" aria-hidden="true"><span>Copied</span></span></button>
+        <span class="sr-only" role="status" aria-live="polite"></span>
+      </div>
       <a href="/Vitalii-Avdeev-Senior-Product-Designer-CV.pdf" target="_blank" rel="noopener" data-umami-event="CV download" data-umami-event-place="intro">Download&nbsp;CV</a>
     </nav>
   </header>
@@ -325,8 +331,12 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
     <!-- Footer -->
     <footer class="footer">
       <nav class="footer__links" aria-label="Elsewhere">
-        <a href="mailto:vitavdee@gmail.com" data-ev="E-mail click" data-ev-place="footer">E-mail</a>
         <a href="https://t.me/viavdeev" target="_blank" rel="noopener" data-umami-event="Telegram click" data-umami-event-place="footer">Telegram</a>
+        <div class="mailrow">
+          <a href="mailto:vitavdee@gmail.com" data-ev="E-mail click" data-ev-place="footer">E-Mail</a>
+          <button type="button" class="copy" data-copy="vitavdee@gmail.com" data-umami-event="E-mail copy" data-umami-event-place="footer" aria-label="Copy e-mail address"><span class="copy__ic" aria-hidden="true"><svg class="i-copy" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12.4327 1C14.1268 1.00004 15.4999 2.37326 15.5 4.06725V8.78669C15.4999 10.4807 14.1268 11.8539 12.4327 11.8539H12.3539V11.9327C12.3539 13.6268 10.9807 14.9999 9.28669 15H4.56725C2.87326 14.9999 1.50004 13.6268 1.5 11.9327V7.21331C1.50012 5.51937 2.87331 4.14618 4.56725 4.14606H4.64606V4.06725C4.64618 2.37331 6.01937 1.00012 7.71331 1H12.4327ZM4.56725 5.56182C3.65521 5.56194 2.91588 6.30127 2.91576 7.21331V11.9327C2.9158 12.8449 3.65516 13.5841 4.56725 13.5842H9.28669C10.1988 13.5842 10.9381 12.8449 10.9382 11.9327V7.21331C10.9381 6.30125 10.1988 5.5619 9.28669 5.56182H4.56725ZM7.71331 2.41576C6.80127 2.41589 6.06195 3.15521 6.06182 4.06725V4.14606H9.28669C10.9807 4.14614 12.3538 5.51935 12.3539 7.21331V10.4382H12.4327C13.3449 10.4381 14.0842 9.69881 14.0842 8.78669V4.06725C14.0841 3.15516 13.3449 2.4158 12.4327 2.41576H7.71331Z"/></svg><svg class="i-ok" viewBox="0 0 16 16"><path fill="currentColor" d="M12.593 3.32745C12.9645 2.9189 13.5971 2.88846 14.0058 3.25974C14.4143 3.63117 14.4447 4.26385 14.0735 4.6725L7.87688 11.4889C7.23684 12.1928 6.13829 12.2187 5.46542 11.5462L2.62623 8.70701C2.2357 8.31648 2.2357 7.68347 2.62623 7.29294C2.99225 6.92696 3.57136 6.90386 3.96412 7.22393L4.04029 7.29294L6.63143 9.88409L12.593 3.32745Z"/></svg></span><span class="copy__lbl" aria-hidden="true"><span>Copied</span></span></button>
+          <span class="sr-only" role="status" aria-live="polite"></span>
+        </div>
         <a href="https://www.are.na/vitalii-avdeev/channels" target="_blank" rel="noopener" data-umami-event="Are.na click" data-umami-event-place="footer">Are.na</a>
       </nav>
       <p class="footer__copy"><span>©</span><span>2026 Vitalii&nbsp;Avdeev</span></p>
@@ -373,26 +383,43 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
   // spaces, hyphens, text-indent included). Each line becomes a block-level, no-wrap span; when the animation is over
   // the paragraph's original markup is put back, so resizing and text selection behave as normal afterwards.
   const splitLines = (p) => {
-    const node = p.firstChild;
-    if (!node || node.nodeType !== 3 || p.childNodes.length !== 1) return null; // plain-text paragraphs only
-    const text = node.nodeValue, range = document.createRange();
-    const lines = [];
-    let top = null, start = 0;
-    for (let i = 0; i < text.length; i++) {
-      if (/\s/.test(text[i]) && text[i] !== ' ') continue;           // collapsible spaces have no reliable box
-      range.setStart(node, i); range.setEnd(node, i + 1);
-      const r = range.getClientRects()[0];
-      if (!r) continue;
-      if (top === null) top = r.top;
-      else if (r.top - top > r.height / 2) { lines.push(text.slice(start, i)); start = i; top = r.top; }
+    // plain text, optionally with inline <span>s inside (the grey location): every character is tagged with the class of its span
+    if ([...p.querySelectorAll('*')].some((e) => e.tagName !== 'SPAN')) return null;
+    const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), range = document.createRange();
+    const chars = [];                                                  // { ch, cls, node, i }
+    for (let node; (node = walker.nextNode());) {
+      const cls = node.parentNode === p ? '' : node.parentNode.className;
+      for (let i = 0; i < node.nodeValue.length; i++) chars.push({ ch: node.nodeValue[i], cls, node, i });
     }
-    lines.push(text.slice(start));
+    if (!chars.length) return null;
+    const lines = [[]];
+    let top = null;
+    chars.forEach((c) => {
+      if (/\s/.test(c.ch) && c.ch !== ' ') { lines[lines.length - 1].push(c); return; }   // collapsible spaces have no reliable box
+      range.setStart(c.node, c.i); range.setEnd(c.node, c.i + 1);
+      const r = range.getClientRects()[0];
+      if (r) {
+        if (top === null) top = r.top;
+        else if (r.top - top > r.height / 2) { lines.push([]); top = r.top; }
+      }
+      lines[lines.length - 1].push(c);
+    });
     const html = p.innerHTML;
     p.textContent = '';
-    const spans = lines.map((t) => {
+    const spans = lines.filter((l) => l.length).map((l) => {
       const s = document.createElement('span');
       s.className = 'ln';
-      s.textContent = t;
+      let cur = null, curCls = null;
+      l.forEach((c) => {                                               // runs of the same class: a text node, or a <span class="…">
+        if (!cur || c.cls !== curCls) {
+          curCls = c.cls;
+          cur = document.createElement(c.cls ? 'span' : 'i');
+          if (c.cls) cur.className = c.cls;
+          s.appendChild(cur);
+        }
+        cur.textContent += c.ch;
+      });
+      s.querySelectorAll('i').forEach((i) => i.replaceWith(document.createTextNode(i.textContent)));
       p.appendChild(s);
       return s;
     });
@@ -416,7 +443,7 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
     const nav = document.querySelector('.intro__links'), txt = document.querySelector('.intro__text');
     const below = nav && txt && nav.getBoundingClientRect().top >= txt.getBoundingClientRect().bottom - 1;
     const navStart = below ? (items.length - 1) * step + STEP : STEP;
-    document.querySelectorAll('.intro__links a').forEach((a, i) => anims.push(reveal(a, { delay: navStart + i * STEP })));
+    document.querySelectorAll('.intro__links > *').forEach((a, i) => anims.push(reveal(a, { delay: navStart + i * STEP })));
 
     // Put the paragraphs back together once every hero line has landed (or straight away if the layout changes).
     let restored = false;
@@ -469,7 +496,7 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
   };
 
   const playFooter = (footer) => {
-    footer.querySelectorAll('.footer__links a').forEach((a, i) => reveal(a, { delay: i * STEP }));
+    footer.querySelectorAll('.footer__links > *').forEach((a, i) => reveal(a, { delay: i * STEP }));
     const copy = footer.querySelector('.footer__copy');
     if (copy) reveal(copy, { delay: 200, blur: 6, shift: '6px' });
   };
@@ -490,13 +517,13 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
     const footer = document.querySelector('.footer');
     if (footer) later.push(footer);
 
-    if (!('IntersectionObserver' in window)) { later.forEach((el) => el.querySelectorAll('.phead, .slide, .footer__links a, .footer__copy').forEach(show)); return; }
+    if (!('IntersectionObserver' in window)) { later.forEach((el) => el.querySelectorAll('.phead, .slide, .footer__links > *, .footer__copy').forEach(show)); return; }
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
       const el = e.target;
       // Scrolled past already (e.g. a jump to the bottom): show it without animation.
-      if (e.boundingClientRect.bottom < 0) { el.querySelectorAll('.phead, .slide, .footer__links a, .footer__copy').forEach(show); return; }
+      if (e.boundingClientRect.bottom < 0) { el.querySelectorAll('.phead, .slide, .footer__links > *, .footer__copy').forEach(show); return; }
       if (el.classList.contains('footer')) playFooter(el); else playProject(el, 0, 1200);
     }), { rootMargin: '0px 0px -12% 0px' });
     later.forEach((el) => io.observe(el));
@@ -517,6 +544,7 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
 </script>
 <script src="/tap-pause.js?v=f7459f66" defer></script>
 <script src="/analytics.js?v=9492ce8f" defer></script>
+<script src="/copy.js?v=639fef0a" defer></script>
 <script src="/main.js?v=d1a24b79" defer></script>
 </body>
 </html>

@@ -10,6 +10,7 @@ Rules (body text only):
   3. names / fixed phrases never split: Vitalii Avdeev, Download CV, Core team, Web app ...
   4. "&" sticks to both neighbours
   5. the last two words of every text run stick together (no one-word last line), but never as a 3-word chain
+Exception: LOOSE_CLASSES (the hero copy) skip rule 2, so the lines break exactly like the Figma frames (desktop and mobile).
 Exception: FREE_END classes (the hero location line) wrap word by word - only the function-word rule applies ("in&nbsp;Mexico"),
 there is no fixed phrase and no glued ending.
 """
@@ -40,6 +41,7 @@ LARGE_TAGS = {"h1", "h2", "h3", "h4"}
 LARGE_CLASSES = ("phead__title", "lead", "h1", "h2", "intro__text", "intro__links", "footer__links")
 VOID = {"br", "img", "link", "meta", "source", "input", "hr", "wbr", "track"}
 FREE_END = ("intro__loc",)           # text that wraps word by word: no glued last two words
+LOOSE_CLASSES = ("intro__text", "note__t", "lead")     # big text that wraps like its Figma frame: rule 2 (function words) is skipped, as in --loose
 PHRASES = [
     "Vitalii Avdeev", "Download CV", "Core team", "Web app",
     "500K monthly", "2M daily", "Media Art", "Cross-platform,", "WB Club", "2026 Vitalii Avdeev",
@@ -110,7 +112,8 @@ def process(body):
             lead = re.match(r"\s*", txt).group(0); trail = re.search(r"\s*$", txt).group(0)
             large = is_large(stack)
             free = any(c in cls.split() for _, cls in stack for c in FREE_END)
-            out.append(lead + fix(txt.strip(), MAX_CHAIN_LARGE if large else MAX_CHAIN, LOOSE and not large, free) + trail)
+            loose_here = ((LOOSE and not large) or any(c in cls.split() for _, cls in stack for c in LOOSE_CLASSES)) and not free
+            out.append(lead + fix(txt.strip(), MAX_CHAIN_LARGE if large else MAX_CHAIN, loose_here, free) + trail)
             continue
         closing, tag, attrs = m.group(1), m.group(2).lower(), m.group(3)
         out.append(m.group(0))
@@ -132,5 +135,9 @@ body = process(body)
 out = re.sub(r"\x00(\d+)\x00", lambda m: _blocks[int(m.group(1))], head + sep + body)
 # Figma line breaks that the rules above would glue (the WB hero title breaks after "from", 2 lines at 40 px):
 out = out.replace("subscription from&nbsp;2.2M", "subscription from 2.2M")
+# ...and the achievement card titles, which wrap greedily like Figma ("Led by what members / value", "~31% higher / conversion"):
+for _a, _b in (("members&nbsp;value</p>", "members value</p>"), ("higher&nbsp;conversion</p>", "higher conversion</p>"),
+               ("first-month&nbsp;retention</p>", "first-month retention</p>")):
+    out = re.sub(r'(<p class="note__t">[^<]*?)' + re.escape(_a[:-4]) + "</p>", lambda m: m.group(1) + _b[:-4] + "</p>", out)
 path.write_text(out, encoding="utf-8")
 print("ok:", body.count(NB), "non-breaking spaces")
