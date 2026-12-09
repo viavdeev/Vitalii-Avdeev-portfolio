@@ -3,8 +3,8 @@
    Source of truth: the WB Club desktop frame, Figma 6158:110102 (1600 wide):
      title + meta 720, cover 1280, text column 560, figures 1160, dividers full width.
    Type (desktop): headings are Newsreader Medium (--display), tracking −0.8% (−0.32px at 40); everything else is ALS Hauss.
-         hero title 40 / 55.7;  "The problem" / "My role" / "Achievements" 40 / 55.7;
-         numbered chapters, "Design library", "Learnings", "Outcome" 40 / 49.7 (the number sits above the title, 8 gap, same type);
+         hero title 40 / 54.7;  every chapter heading ("The problem", "My role", "Achievements", the numbered chapters and their number,
+         "Design library", "Learnings", "Outcome") 40 / 49.7 (the number sits above the title, 8 gap, same type); tracking −0.3% (−0.12px) on all of them;
          chapter lead ALS Hauss 22 / 31.7, grey, 4 under the title;  body sub-heading 15 / 24.5 Medium;
          body 15 / 23.5, −0.3%;  captions 13 / 19;  dividers as wide as the 1280 content.
    Spacing (desktop): title → meta 48, meta label → value 6, title → text 8 ("The problem", "My role"), chapters 72 apart,
@@ -25,9 +25,9 @@
   --sec-top: calc(16px + var(--f) * 16 / 354);   /* extra air above a section heading: 16 → 32 */
   --fg: calc(24px + var(--f) * 16 / 354);        /* section heading → figure, between figures: 24 → 40 */
   --title: calc(28px + var(--f) * 12 / 354);     /* hero title and chapter headings, Newsreader Medium: 28 → 40 (Figma 6158:110102) */
-  --title-lh: calc(39px + var(--f) * 16.7 / 354);/* hero title, "The problem" / "My role" / "Achievements": 39 → 55.7 */
-  --h2-lh: calc(35px + var(--f) * 14.7 / 354);   /* numbered chapters (number included), "Design library", "Learnings": 35 → 49.7 */
-  --title-ls: -0.008em;                          /* −0.8% (−0.32px at 40) */
+  --title-lh: calc(39px + var(--f) * 15.7 / 354);/* hero title: 39 → 54.7 */
+  --h2-lh: calc(35px + var(--f) * 14.7 / 354);   /* every chapter heading, number included: 35 → 49.7 */
+  --title-ls: -0.003em;                          /* −0.3% (−0.12px at 40) */
   --h2-num-gap: 8px;                             /* chapter number → heading */
   --lead: calc(18px + var(--f) * 4 / 354);       /* ALS Hauss lead 18 → 22 */
   --lead-lh: calc(25px + var(--f) * 6.7 / 354);  /* 25 → 31.7 */
@@ -89,7 +89,6 @@
 }
 .h1 { line-height: var(--title-lh); }
 .h2 { line-height: var(--h2-lh); }
-.ctext:not(.cend):not(.coutcome) .h2, .cnotes > .h2 { line-height: var(--title-lh); }   /* "The problem" / "My role" / "Achievements" sit on the hero title's 55.7 line */
 .h2__n { display: block; margin-bottom: var(--h2-num-gap); }   /* chapter number "01." above the heading: the same type and colour */
 .lead {
   font-family: var(--sans);
