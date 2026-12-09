@@ -135,6 +135,8 @@ body = process(body)
 out = re.sub(r"\x00(\d+)\x00", lambda m: _blocks[int(m.group(1))], head + sep + body)
 # Figma line breaks that the rules above would glue (the WB hero title breaks after "from", 2 lines at 40 px):
 out = out.replace("subscription from&nbsp;2.2M", "subscription from 2.2M")
+# hero on mobile: "…and AI" / "to accelerate exploration…" like the Figma frame
+out = out.replace("and AI to accelerate", "and AI to&nbsp;accelerate")
 # ...and the achievement card titles, which wrap greedily like Figma ("Led by what members / value", "~31% higher / conversion"):
 for _a, _b in (("members&nbsp;value</p>", "members value</p>"), ("higher&nbsp;conversion</p>", "higher conversion</p>"),
                ("first-month&nbsp;retention</p>", "first-month retention</p>")):

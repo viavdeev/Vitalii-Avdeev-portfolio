@@ -111,7 +111,7 @@ img { display: block; }
   padding: 0 8px;
   box-sizing: border-box;
   border: 0;
-  border-radius: 8px;
+  border-radius: 2px;
   background: transparent;
   color: var(--ink);
   box-shadow: inset 0 0 0 1px #53535f;
@@ -161,13 +161,13 @@ img { display: block; }
 .phead__title { flex: 0 0 220px; font-family: var(--sans); font-weight: 550; letter-spacing: 0; }   /* ALS Hauss Medium 13 / 19, no tracking (Figma 6158:119944) */
 .phead__title a { display: inline; }
 .phead__desc  { flex: 0 0 320px; text-wrap: pretty; }
-.phead__tags  { flex: 1 0 0; min-width: 120px; }
-.phead__years { flex: 1 0 0; min-width: 80px; }
+.phead__tags  { flex: 1 0 0; min-width: 120px; color: var(--ink-2); }   /* domain / platform and dates are grey (#8f8fa3), Figma 6158:119947 */
+.phead__years { flex: 1 0 0; min-width: 80px; color: var(--ink-2); }
 .phead__link  { flex: 0 0 auto; }      /* the button sits at the right edge (Figma 5982:234046: x 1430, 138 × 28) */
 .project__cta { display: none; margin: 0; }   /* mobile only: the same button under the carousel (the header one is hidden there) */
 .dash-m { display: none; }
 
-/* "View project case" button (Figma 5982:244574 outline, 5982:244733 filled): 1px #53535f outline, 8px radius, 12px side padding (Figma 6158:119950),
+/* "View project case" button (Figma 5982:244574 outline, 5982:244733 filled): 1px #53535f outline, 2px radius, 12px side padding (Figma 6158:119950),
    min-height 28. It fills with the ink colour on hover / press. The outline is an inset shadow, so the two states are the same size.
    The tap area is at least 44 px tall (Apple HIG / WCAG 2.5.5), invisible, centred on the button; no layout shift. */
 .btn {
@@ -177,7 +177,7 @@ img { display: block; }
   justify-content: center;
   min-height: 28px;
   padding: 4px 12px;
-  border-radius: 8px;
+  border-radius: 2px;
   font-weight: 550;
   white-space: nowrap;
   text-decoration: none;
@@ -342,9 +342,15 @@ video.box { display: block; }
     --project-gap: 24px;
     --k: 0.416666667; /* 210 / 504 */
   }
-  /* hero copy, its links and the footer menu: Newsreader 24.3 / 34.5, tracking −1% (Figma 6158:124116); the 10-space indent is 51.75px at 24.3 = 2.13em */
-  .intro { gap: 24px; }
-  .intro__text, .intro__links, .footer__links {
+  /* hero copy and its links: Newsreader 32.3 / 42.5, tracking −1% (Figma 6158:124117), 32 apart; the 10-space indent is 2.13em.
+     The footer menu keeps 24.3 / 34.5, tracking −1% (Figma 6158:124264). */
+  .intro { gap: 32px; }
+  .intro__text, .intro__links {
+    font-size: 32.3px;
+    line-height: 42.5px;
+    letter-spacing: -0.01em;
+  }
+  .footer__links {
     font-size: 24.3px;
     line-height: 34.5px;
     letter-spacing: -0.01em;
@@ -362,7 +368,7 @@ video.box { display: block; }
   .phead__title { flex: none; width: 314px; max-width: 100%; }
   .phead__desc  { flex: none; width: 100%; max-width: none; }
   .phead__row--2 { flex-direction: column; align-items: flex-start; }
-  .phead__tags { flex: none; max-width: 100%; }
+  .phead__tags { flex: none; max-width: 100%; color: var(--ink); }   /* on mobile the tags stay dark (Figma 6158:124128) */
   .phead__years, .phead__link { display: none; }
   .project__cta { display: block; }
 }
