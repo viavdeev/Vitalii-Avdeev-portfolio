@@ -339,7 +339,7 @@ video.box { display: block; }
   :root {
     --pad-x: 12px;
     --pad-top: 8px;
-    --pad-bottom: 24px;
+    --pad-bottom: 4px;     /* Figma mobile frame: the page ends 4px under the footer (6158:124116) */
     --intro-gap: 10px;
     --home-top: 120px;     /* hero → first project */
     --section-gap: 92px;   /* between projects, and before the footer */
@@ -372,7 +372,7 @@ video.box { display: block; }
   .phead__title { flex: none; width: 314px; max-width: 100%; }
   .phead__desc  { flex: none; width: 100%; max-width: none; }
   .phead__row--2 { flex-direction: column; align-items: flex-start; }
-  .phead__tags { flex: none; max-width: 100%; color: var(--ink); }   /* on mobile the tags stay dark (Figma 6158:124128) */
+  .phead__tags { flex: none; max-width: 100%; color: var(--ink-2); }   /* grey on mobile too (Figma 6158:124128, #8f8fa3) */
   .phead__years, .phead__link { display: none; }
   .project__cta { display: block; }
 }
