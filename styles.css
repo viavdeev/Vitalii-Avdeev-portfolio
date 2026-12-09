@@ -252,37 +252,41 @@ video.box { display: block; }
 .display__screen .f2 { inset: 0.15px 0.16px 0.16px 0.15px; background: #000; border: 0.125px solid #313131; border-radius: 3.278px; }
 .display__screen .f1 { inset: 5.93px 5.93px 5.94px 5.93px; background: #242424; border: 0.125px solid #1b1b1b; border-radius: 0.25px; }
 
-/* ───────── Footer ───────── */
+/* ───────── Footer (Figma desktop 6158:124108, mobile 6158:124264) ─────────
+   Desktop ≥1280: one row. Left: E-Mail + copy button, Telegram, Are.na (32 apart). Middle: the live GMT−6 clock, centred in the space
+   that is left. Right: "© 2026". All Newsreader 40 / 53.7, tracking −0.32px; clock and © are grey.
+   Tablet and mobile: the links stack (E-Mail, Telegram, Are.na) and "© 2026" sits at the right of the last line; no clock.
+   Mobile is 24.3 / 34.5, tracking −0.243px. */
 .footer {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   padding: 4px 0;
+  font-family: var(--display);
+  font-size: 40px;
+  line-height: 53.7px;
+  letter-spacing: -0.008em;   /* −0.32px */
+  white-space: nowrap;
 }
 .footer__links {
-  flex: 1 0 0;
-  min-width: 1px;
+  flex: none;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  /* the same type as the top menu: Newsreader 40 / 54.7, tracking −0.3% (mobile 24.3 / 34.5, −1%) — Figma 6158:124108 */
-  font-family: var(--display);
-  font-size: 40px;
-  line-height: 54.7px;
-  letter-spacing: -0.003em;
-  white-space: nowrap;
 }
+.footer__clock { display: none; margin: 0; color: var(--ink-2); font-variant-numeric: tabular-nums lining-nums; text-align: center; }
 .footer__copy {
-  flex: 1 0 0;
-  min-width: 1px;
-  height: 22px;
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 4px;
-  font-size: 13px;
-  line-height: 19px;
-  white-space: nowrap;
+  margin: 0;
+  color: var(--ink-2);
+}
+@media (min-width: 1280px) {
+  .footer__links { flex-direction: row; align-items: flex-start; gap: 32px; }
+  .footer__clock { display: block; flex: 1 0 0; min-width: 1px; }
 }
 
 /* ───────── Hover (desktop pointers only) ───────── */
@@ -350,12 +354,12 @@ video.box { display: block; }
     line-height: 42.5px;
     letter-spacing: -0.01em;
   }
-  .footer__links {
+  .footer {
     font-size: 24.3px;
     line-height: 34.5px;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.01em;   /* −0.243px */
   }
-  .intro__links, .footer__links { gap: 2px; }
+  .intro__links { gap: 2px; }
   .mailrow { gap: 10px; }
   .intro__text p { text-indent: 2.13em; }
   .intro__text p { padding-right: .35px; }   /* Figma measures the text a hair wider: at 390 this keeps its line breaks ("…interaction and" / "visual craft…") */
@@ -381,6 +385,7 @@ video.box { display: block; }
 .anim .project__cta:not(.r-in),
 .anim .slide:not(.r-in),
 .anim body:not(.case) .footer__links > *:not(.r-in),
+.anim body:not(.case) .footer__clock:not(.r-in),
 .anim body:not(.case) .footer__copy:not(.r-in) { opacity: 0; }   /* home only: the case pages have no footer reveal */
 /* while a hero paragraph is split into its visual lines (only during the animation) */
 .intro__text .ln { display: block; white-space: nowrap; text-indent: 0; }

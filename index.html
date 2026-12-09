@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&display=swap">
-<link rel="stylesheet" href="/styles.css?v=847b3633">
+<link rel="stylesheet" href="/styles.css?v=6d34dbf7">
 <script>
 /* Entrance motion: hide the animated elements before first paint (see the inline script at the end of <body>). Skipped with reduced motion; removed
    again if the motion script has not started within 3 s, so the page never stays blank. */
@@ -331,15 +331,16 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
     <!-- Footer -->
     <footer class="footer">
       <nav class="footer__links" aria-label="Elsewhere">
-        <a href="https://t.me/viavdeev" target="_blank" rel="noopener" data-umami-event="Telegram click" data-umami-event-place="footer">Telegram</a>
         <div class="mailrow">
           <a href="mailto:vitavdee@gmail.com" data-ev="E-mail click" data-ev-place="footer">E-Mail</a>
           <button type="button" class="copy" data-copy="vitavdee@gmail.com" data-umami-event="E-mail copy" data-umami-event-place="footer" aria-label="Copy e-mail address"><span class="copy__ic" aria-hidden="true"><svg class="i-copy" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12.4327 1C14.1268 1.00004 15.4999 2.37326 15.5 4.06725V8.78669C15.4999 10.4807 14.1268 11.8539 12.4327 11.8539H12.3539V11.9327C12.3539 13.6268 10.9807 14.9999 9.28669 15H4.56725C2.87326 14.9999 1.50004 13.6268 1.5 11.9327V7.21331C1.50012 5.51937 2.87331 4.14618 4.56725 4.14606H4.64606V4.06725C4.64618 2.37331 6.01937 1.00012 7.71331 1H12.4327ZM4.56725 5.56182C3.65521 5.56194 2.91588 6.30127 2.91576 7.21331V11.9327C2.9158 12.8449 3.65516 13.5841 4.56725 13.5842H9.28669C10.1988 13.5842 10.9381 12.8449 10.9382 11.9327V7.21331C10.9381 6.30125 10.1988 5.5619 9.28669 5.56182H4.56725ZM7.71331 2.41576C6.80127 2.41589 6.06195 3.15521 6.06182 4.06725V4.14606H9.28669C10.9807 4.14614 12.3538 5.51935 12.3539 7.21331V10.4382H12.4327C13.3449 10.4381 14.0842 9.69881 14.0842 8.78669V4.06725C14.0841 3.15516 13.3449 2.4158 12.4327 2.41576H7.71331Z"/></svg><svg class="i-ok" viewBox="0 0 16 16"><path fill="currentColor" d="M12.593 3.32745C12.9645 2.9189 13.5971 2.88846 14.0058 3.25974C14.4143 3.63117 14.4447 4.26385 14.0735 4.6725L7.87688 11.4889C7.23684 12.1928 6.13829 12.2187 5.46542 11.5462L2.62623 8.70701C2.2357 8.31648 2.2357 7.68347 2.62623 7.29294C2.99225 6.92696 3.57136 6.90386 3.96412 7.22393L4.04029 7.29294L6.63143 9.88409L12.593 3.32745Z"/></svg></span><span class="copy__lbl" aria-hidden="true"><span>Copied</span></span></button>
           <span class="sr-only" role="status" aria-live="polite"></span>
         </div>
+        <a href="https://t.me/viavdeev" target="_blank" rel="noopener" data-umami-event="Telegram click" data-umami-event-place="footer">Telegram</a>
         <a href="https://www.are.na/vitalii-avdeev/channels" target="_blank" rel="noopener" data-umami-event="Are.na click" data-umami-event-place="footer">Are.na</a>
       </nav>
-      <p class="footer__copy"><span>©</span><span>2026 Vitalii&nbsp;Avdeev</span></p>
+      <p class="footer__clock" data-clock aria-hidden="true">00:00:00</p>
+      <p class="footer__copy"><span>©</span><span>2026</span></p>
     </footer>
 
   </div>
@@ -497,8 +498,7 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
 
   const playFooter = (footer) => {
     footer.querySelectorAll('.footer__links > *').forEach((a, i) => reveal(a, { delay: i * STEP }));
-    const copy = footer.querySelector('.footer__copy');
-    if (copy) reveal(copy, { delay: 200, blur: 6, shift: '6px' });
+    footer.querySelectorAll('.footer__clock, .footer__copy').forEach((el) => reveal(el, { delay: 200, blur: 6, shift: '6px' }));
   };
 
   // ── Sequence ──────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -517,13 +517,13 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
     const footer = document.querySelector('.footer');
     if (footer) later.push(footer);
 
-    if (!('IntersectionObserver' in window)) { later.forEach((el) => el.querySelectorAll('.phead, .slide, .footer__links > *, .footer__copy').forEach(show)); return; }
+    if (!('IntersectionObserver' in window)) { later.forEach((el) => el.querySelectorAll('.phead, .slide, .footer__links > *, .footer__clock, .footer__copy').forEach(show)); return; }
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
       const el = e.target;
       // Scrolled past already (e.g. a jump to the bottom): show it without animation.
-      if (e.boundingClientRect.bottom < 0) { el.querySelectorAll('.phead, .slide, .footer__links > *, .footer__copy').forEach(show); return; }
+      if (e.boundingClientRect.bottom < 0) { el.querySelectorAll('.phead, .slide, .footer__links > *, .footer__clock, .footer__copy').forEach(show); return; }
       if (el.classList.contains('footer')) playFooter(el); else playProject(el, 0, 1200);
     }), { rootMargin: '0px 0px -12% 0px' });
     later.forEach((el) => io.observe(el));
@@ -544,6 +544,7 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
 </script>
 <script src="/tap-pause.js?v=f7459f66" defer></script>
 <script src="/analytics.js?v=9492ce8f" defer></script>
+<script src="/clock.js?v=65d05eda" defer></script>
 <script src="/copy.js?v=639fef0a" defer></script>
 <script src="/main.js?v=d1a24b79" defer></script>
 </body>
