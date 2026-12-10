@@ -518,15 +518,19 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
     if (footer) later.push(footer);
 
     if (!('IntersectionObserver' in window)) { later.forEach((el) => el.querySelectorAll('.phead, .slide, .footer__links > *, .footer__clock, .footer__copy').forEach(show)); return; }
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const onSeen = (io) => (entries) => entries.forEach((e) => {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
       const el = e.target;
       // Scrolled past already (e.g. a jump to the bottom): show it without animation.
       if (e.boundingClientRect.bottom < 0) { el.querySelectorAll('.phead, .slide, .footer__links > *, .footer__clock, .footer__copy').forEach(show); return; }
       if (el.classList.contains('footer')) playFooter(el); else playProject(el, 0, 1200);
-    }), { rootMargin: '0px 0px -12% 0px' });
-    later.forEach((el) => io.observe(el));
+    });
+    // Projects wait until they are 12% into the screen; the footer is only ~60px tall and sits at the very end of the page,
+    // so it must NOT use that margin (at the bottom of the page it would never get inside the viewport and stayed invisible).
+    const ioProjects = new IntersectionObserver((entries) => onSeen(ioProjects)(entries), { rootMargin: '0px 0px -12% 0px' });
+    const ioFooter = new IntersectionObserver((entries) => onSeen(ioFooter)(entries), { rootMargin: '0px' });
+    later.forEach((el) => (el.classList.contains('footer') ? ioFooter : ioProjects).observe(el));
   };
 
   // Lines must be measured in the final font, so wait for it (it is preloaded; give up after 1.2 s and use whatever is
