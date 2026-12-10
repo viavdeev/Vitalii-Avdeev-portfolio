@@ -115,6 +115,10 @@ def run():
                             y += max(200, h // 3); pg.evaluate(f'window.scrollTo(0,{y})'); pg.wait_for_timeout(90)
                     pg.evaluate('window.scrollTo(0, document.documentElement.scrollHeight)')
                     bad = settle(pg, only_view=(mode == 'jump'))
+                    # content (images, videos) may have changed the page height while we waited: go to the real bottom again
+                    pg.evaluate('window.scrollTo(0, document.documentElement.scrollHeight)')
+                    pg.wait_for_timeout(500)
+                    pg.evaluate('window.scrollTo(0, document.documentElement.scrollHeight)')
                     pg.wait_for_timeout(300)
                     problems = list(errs)
                     problems += ['hidden text: ' + s for s in bad[:6]]
