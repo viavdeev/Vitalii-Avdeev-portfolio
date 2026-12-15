@@ -2,15 +2,15 @@
    Case study pages (all five). Built on styles.css (fonts, colours, footer).
    Source of truth: the WB Club desktop frame, Figma 6158:110102 (1600 wide):
      title + meta 720, cover 1280, text column 560, figures 1160, dividers full width.
-   Type (desktop): headings are Newsreader Medium (--display), tracking −0.8% (−0.32px at 40); everything else is ALS Hauss.
-         hero title 40 / 54.7;  every chapter heading ("The problem", "My role", "Achievements", the numbered chapters and their number,
-         "Design library", "Learnings", "Outcome") 40 / 49.7 (the number sits above the title, 8 gap, same type); tracking −0.3% (−0.12px) on all of them;
+   Type (desktop, Figma 6323:126643): everything is ALS Hauss. Headings are Medium 36, tracking −0.108px:
+         hero title 36 / 48.7;  "The problem", "My role", "Achievements" 36 / 48.7;  numbered chapters, "Design library", "Learnings",
+         "Outcome" 36 / 44.7, their number above them 36 / 46.7 (8 gap);  achievement card titles Medium 20 / 26;
          chapter lead ALS Hauss 22 / 31.7, grey, 4 under the title;  body sub-heading 15 / 24.5 Medium;
          body 15 / 23.5, −0.3%;  captions 13 / 19;  dividers as wide as the 1280 content.
    Spacing (desktop): title → meta 48, meta label → value 6, title → text 8 ("The problem", "My role"), chapters 72 apart,
          "Achievements" → cards 48, "Design library" → text 12, "Learnings" → text 16, paragraphs 8 apart.
          All of it lives in the tokens below and in the .h1 / .h2 / .h2__n / .lead / .h3 styles, so every case page picks it up from here.
-   Mobile (390) uses the same system at the scale rates of the previous case design: titles 28 / 39 (headings 35), leads 18 / 25,
+   Mobile (390): titles 28 / 39 (headings 35), leads 18 / 25,
    gaps × ~0.65; body text keeps 15 / 23.5.
    Between 390 and 744 every size and gap interpolates linearly to its desktop value
    (f = (100vw − 390px) / 354), so there are no jumps; from 744 the desktop values hold
@@ -24,10 +24,12 @@
   --gap: calc(64px + var(--f) * 36 / 354);       /* between blocks, around dividers: 64 → 100 */
   --sec-top: calc(16px + var(--f) * 16 / 354);   /* extra air above a section heading: 16 → 32 */
   --fg: calc(24px + var(--f) * 16 / 354);        /* section heading → figure, between figures: 24 → 40 */
-  --title: calc(28px + var(--f) * 12 / 354);     /* hero title and chapter headings, Newsreader Medium: 28 → 40 (Figma 6158:110102) */
-  --title-lh: calc(39px + var(--f) * 15.7 / 354);/* hero title: 39 → 54.7 */
-  --h2-lh: calc(35px + var(--f) * 14.7 / 354);   /* every chapter heading, number included: 35 → 49.7 */
-  --title-ls: -0.003em;                          /* −0.3% (−0.12px at 40) */
+  --title: calc(28px + var(--f) * 8 / 354);      /* hero title and chapter headings, ALS Hauss Medium: 28 → 36 (Figma 6323:126643) */
+  --title-lh: calc(39px + var(--f) * 9.7 / 354); /* hero title: 39 → 48.7 */
+  --h2a-lh: calc(39px + var(--f) * 9.7 / 354);   /* "The problem", "My role", "Achievements": 39 → 48.7 */
+  --h2-lh: calc(35px + var(--f) * 9.7 / 354);    /* numbered chapters, "Design library", "Learnings", "Outcome": 35 → 44.7 */
+  --h2n-lh: calc(36.3px + var(--f) * 10.4 / 354);/* the chapter number "01." above them: 36.3 → 46.7 */
+  --title-ls: -0.003em;                          /* −0.108px at 36 */
   --h2-num-gap: 8px;                             /* chapter number → heading */
   --lead: calc(18px + var(--f) * 4 / 354);       /* ALS Hauss lead 18 → 22 */
   --lead-lh: calc(25px + var(--f) * 6.7 / 354);  /* 25 → 31.7 */
@@ -82,14 +84,15 @@
 /* ───────── Type ───────── */
 .h1, .h2 {
   margin: 0;
-  font-family: var(--display);         /* Newsreader */
+  font-family: var(--display);         /* ALS Hauss */
   font-weight: 500;                    /* Medium */
   font-size: var(--title);
   letter-spacing: var(--title-ls);
 }
 .h1 { line-height: var(--title-lh); }
 .h2 { line-height: var(--h2-lh); }
-.h2__n { display: block; margin-bottom: var(--h2-num-gap); }   /* chapter number "01." above the heading: the same type and colour */
+.ctext:not(.cend) .h2, .cnotes > .h2 { line-height: var(--h2a-lh); }
+.h2__n { display: block; margin-bottom: var(--h2-num-gap); line-height: var(--h2n-lh); }   /* chapter number "01." above the heading: the same type and colour */
 .lead {
   font-family: var(--sans);
   font-size: var(--lead);
@@ -271,7 +274,7 @@
 /* ═════════ Achievements: 7 cards (WB Club, Figma 6158:110102) ═════════
    244 x 244 on desktop (4 + 3, the second row centred), 3 per row on tablet, 2 on mobile. Each card is a 16px-radius sheet tinted with a
    colour of the WB Club palette at 32% over the white page, tilted by its own angle (row 1: −1°, +1°, −1°, +1°; row 2: +1°, 0°, −1°),
-   no folded corners, no shadow. Padding 20 / 24 / 24 / 20; label (ALS Hauss, grey) → title (Newsreader SemiBold 21 / 27) 12,
+   no folded corners, no shadow. Padding 20 / 24 / 24 / 20; label (ALS Hauss, grey) → title (ALS Hauss Medium 20 / 26) 12,
    title → text 4. Each card keeps its own hover: it straightens or tips the other way while lifting a few px (no zoom, no shadow). */
 .cnotes { display: flex; flex-direction: column; align-items: center; gap: calc(32px + var(--f) * 16 / 354);   /* heading → cards 32 → 48 */
   margin-top: calc(var(--g-chap) - var(--gap)); }          /* same distance from "My role" as between the chapters above */
@@ -293,7 +296,7 @@
   transform: rotate(var(--tilt));
 }
 .note__k { font-size: 13px; line-height: 18px; color: #474752; letter-spacing: -0.003em; }   /* label: ALS Hauss regular, its own grey */
-.note > .note__t { margin-top: 8px; font-family: var(--display); font-size: 17px; line-height: 22px; font-weight: 600;letter-spacing: -0.021em; }   /* Newsreader SemiBold */
+.note > .note__t { margin-top: 8px; font-family: var(--display); font-size: 17px; line-height: 22px; font-weight: 550; letter-spacing: -0.012em; }   /* ALS Hauss Medium (desktop 20 / 26, −0.24px) */
 .note > .note__b { margin-top: 4px; font-size: 13px; line-height: 18px; color: #242429; letter-spacing: -0.003em; }
 
 /* colours (the 7 tints), tilt and hover, one set per card */
@@ -310,16 +313,16 @@
   .notes > .note { width: var(--nw); }
   .note { min-height: 0; aspect-ratio: 1; }   /* square, like the 244 x 244 cards in Figma */
   .note__k { font-size: 13px; line-height: 18px; }
-  .note > .note__t { margin-top: 10px; font-size: 19px; line-height: 24px; }
+  .note > .note__t { margin-top: 10px; font-size: 18px; line-height: 23.5px; }
   .note > .note__b { font-size: 13px; line-height: 18px; }
 }
 /* Desktop: the numbers of Figma 6158:110102 - 244 x 244, padding 20 / 24 / 24 / 20 (text column 200), label and text 15 / 23.5,
-   title Newsreader SemiBold 21 / 27, label to title 12, title to text 4; the cards sit in 248.22 boxes 24 apart (28.22 between the sheets) */
+   title ALS Hauss Medium 20 / 26, label to title 12, title to text 6 (Figma 6323:126686); the cards sit in 248.22 boxes 24 apart (28.22 between the sheets) */
 @media (min-width: 1100px) {
   .notes { --nw: min(244px, (100% - 3 * var(--ng)) / 4); --ng: 28.22px; gap: var(--ng); }   /* 4 + 3, row of four = 1060.66px */
   .note__k { font-size: 15px; line-height: 23.5px; }
-  .note > .note__t { margin-top: 12px; font-size: 21px; line-height: 27px; }
-  .note > .note__b { margin-top: 4px; font-size: 15px; line-height: 23.5px; }
+  .note > .note__t { margin-top: 12px; font-size: 20px; line-height: 26px; }   /* ALS Hauss Medium 20 / 26, −0.24px (Figma 6323:126692) */
+  .note > .note__b { margin-top: 6px; font-size: 15px; line-height: 23.5px; }
   .note--6 { margin-inline: -1px; }   /* the middle card of the second row sits 26.1 from its neighbours in Figma */
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

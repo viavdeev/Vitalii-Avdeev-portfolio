@@ -30,8 +30,8 @@
   --bg: #ffffff;
   --serif: "Times New Roman", Times, "Tinos", serif;
   --sans: "ALS Hauss", "Helvetica Neue", Arial, sans-serif;
-  /* headings: Newsreader from Google Fonts (400 / 500 / 600, default optical size = the Figma file), with a metric-close fallback */
-  --display: "Newsreader", "Times New Roman", Times, "Tinos", serif;
+  /* headings: ALS Hauss again (Figma 6323:129503 / 6323:126643, Dec 14) — the serif Newsreader is gone */
+  --display: var(--sans);
 
   /* layout tokens (desktop / tablet defaults) */
   --pad-x: 16px;
@@ -71,22 +71,25 @@ img { display: block; }
   overflow-x: clip;
 }
 
-/* ───────── Intro (Newsreader Regular 40 / 54.7, tracking −0.3% (−0.12px) — Figma 6158:119937; mobile 24.3 / 34.5, tracking −1% — Figma 6158:124116) ───────── */
+/* ───────── Intro (ALS Hauss Regular 36 / 50.7, tracking −0.252px (−0.7%) — Figma 6323:129504; mobile 28 / 39.4, same tracking) ───────── */
 .intro {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 140px;
   font-family: var(--display);
-  font-size: 40px;
-  line-height: 54.7px;
+  font-size: 36px;
+  line-height: 50.7px;
   font-weight: 400;
-  letter-spacing: -0.003em;            /* −0.12px at 40 */
+  letter-spacing: -0.007em;            /* −0.252px at 36 */
   word-break: break-word;
 }
 .intro__text { flex: 1 1 auto; max-width: 1168px; min-width: 0; }
-/* 8 spaces in the Figma text (mobile: 10), measured with Newsreader's optical size at the real font size: 71.4px at 40 = 1.785em (tracking −0.3%) */
-.intro__text p { text-indent: 1.785em; }
+/* 8 spaces in the Figma text, measured in ALS Hauss with the −0.7% tracking: 1.704em (61.3px at 36) */
+.intro__text p { text-indent: 1.704em; }
+/* Figma sets the same text a little wider than the browser: a 1118 measure (instead of 1168) gives Figma's five lines
+   ("…strategic vision" / "with thoughtful…"); any width between 1107 and 1129 would do */
+.intro__text p { max-width: 1118px; }
 .intro__text .intro__loc { color: var(--ink-2); }
 .intro__links { flex: none; display: flex; flex-direction: column; align-items: flex-start; }   /* hugs the widest line ("Download CV", 237) and sits at the right edge */
 .intro__links a { display: block; }
@@ -254,18 +257,18 @@ video.box { display: block; }
 
 /* ───────── Footer (Figma desktop 6158:124108, mobile 6158:124264) ─────────
    Desktop ≥1280: one row. Left: E-Mail + copy button, Telegram, Are.na (32 apart). Middle: the live GMT−6 clock, centred in the space
-   that is left. Right: "© 2026". All Newsreader 40 / 53.7, tracking −0.32px; clock and © are grey.
+   that is left. Right: "© 2026". All ALS Hauss Regular 36 / 44.7, tracking −0.108px (Figma case footer 6323:129469); clock and © are grey.
    Tablet and mobile: the links stack (E-Mail, Telegram, Are.na) and "© 2026" sits at the right of the last line; no clock.
-   Mobile is 24.3 / 34.5, tracking −0.243px. */
+   Mobile is 24 / 29.8 (same proportions). */
 .footer {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   padding: 4px 0;
   font-family: var(--display);
-  font-size: 40px;
-  line-height: 53.7px;
-  letter-spacing: -0.008em;   /* −0.32px */
+  font-size: 36px;
+  line-height: 44.7px;
+  letter-spacing: -0.003em;   /* −0.108px */
   white-space: nowrap;
 }
 .footer__links {
@@ -346,23 +349,21 @@ video.box { display: block; }
     --project-gap: 24px;
     --k: 0.416666667; /* 210 / 504 */
   }
-  /* hero copy and its links: Newsreader 32.3 / 42.5, tracking −1% (Figma 6158:124117), 32 apart; the 10-space indent is 2.13em.
-     The footer menu keeps 24.3 / 34.5, tracking −1% (Figma 6158:124264). */
+  /* hero copy and its links: ALS Hauss 28 / 39.4 (the desktop 36 / 50.7 scaled to the mobile case titles' 28), tracking −0.7%, 32 apart.
+     Footer menu: 24 / 29.8, tracking −0.3%. */
   .intro { gap: 32px; }
   .intro__text, .intro__links {
-    font-size: 32.3px;
-    line-height: 42.5px;
-    letter-spacing: -0.01em;
+    font-size: 28px;
+    line-height: 39.4px;
+    letter-spacing: -0.007em;
   }
   .footer {
-    font-size: 24.3px;
-    line-height: 34.5px;
-    letter-spacing: -0.01em;   /* −0.243px */
+    font-size: 24px;
+    line-height: 29.8px;
+    letter-spacing: -0.003em;
   }
   .intro__links { gap: 2px; }
   .mailrow { gap: 10px; }
-  .intro__text p { text-indent: 2.13em; }
-  .intro__text p { padding-right: .35px; }   /* Figma measures the text a hair wider: at 390 this keeps its line breaks ("…interaction and" / "visual craft…") */
 
   /* project block (Figma 5998:245101): header (title, text 8 apart, tags 8 under them), the carousel 24 below, then the button 24 below that.
      No years. The button in the header is hidden; the one under the carousel (.project__cta) takes over. */
