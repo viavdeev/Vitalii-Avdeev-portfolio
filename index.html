@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/als-hauss-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=72083f70">
+<link rel="stylesheet" href="/styles.css?v=485ec02a">
 <script>
 /* Entrance motion: hide the animated elements before first paint (see the inline script at the end of <body>). Skipped with reduced motion; removed
    again if the motion script has not started within 3 s, so the page never stays blank. */
@@ -368,8 +368,8 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
   window.__motion = 1;
 
   const EASE = 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'; // ease-out-quad, as on linear.app
-  const DUR_TEXT = 1000;
-  const DUR_MEDIA = 1100;
+  const DUR_TEXT = 850;    // was 1000 (Dec 29: a touch quicker)
+  const DUR_MEDIA = 950;   // was 1100
   const STEP = 100;            // stagger between lines
   const STEP_SLIDE = 80;       // stagger between carousel slides
   const MAX_SPREAD = 600;      // long hero (mobile, ~9 lines) is compressed so the last line starts by 600 ms

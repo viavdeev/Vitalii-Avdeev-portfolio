@@ -8,7 +8,7 @@
   if (!root.classList.contains('anim')) return;
   window.__motion = 1;
   const EASE = 'cubic-bezier(0.25, 0.46, 0.45, 0.94)', STEP = 100;
-  const reveal = (el, { delay = 0, blur = 10, shift = '20%', dur = 1000 } = {}) => {
+  const reveal = (el, { delay = 0, blur = 10, shift = '20%', dur = 850 } = {}) => {
     el.classList.add('r-in');
     const from = { opacity: 0, transform: `translateY(${shift})` }, to = { opacity: 1, transform: 'translateY(0)' };
     if (blur) { from.filter = `blur(${blur}px)`; to.filter = 'blur(0px)'; }
@@ -63,7 +63,7 @@
     if (hero) {
       const due = metaStart + rows.length * STEP + 100;
       Promise.race([coverReady(hero), new Promise((r) => setTimeout(r, 1500))]).then(() => {
-        reveal(hero, { delay: Math.max(0, due - (performance.now() - t0)), blur: 0, shift: '24px', dur: 1100 });
+        reveal(hero, { delay: Math.max(0, due - (performance.now() - t0)), blur: 0, shift: '24px', dur: 950 });
       });
     }
     if (restore) {

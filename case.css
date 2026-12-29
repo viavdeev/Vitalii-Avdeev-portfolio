@@ -60,26 +60,7 @@
 .case--wb .cpage > .cfooter { width: 100%; }
 .case--wb .cpage > .cdiv { width: min(1280px, 100%); }
 
-/* ───────── Top bar: ALS Hauss 15 / 17, tracking −1.7% ───────── */
-.cnav {
-  position: fixed;                     /* stays on top while the case scrolls */
-  z-index: 10;
-  top: 0;
-  left: 0;
-  right: 0;
-  padding: calc(12px - var(--f) * 4 / 354) var(--pad-x);   /* 12 → 8 */
-  background: none;                    /* no white strip: the page scrolls visibly under the bar */
-  pointer-events: none;                /* the empty part of the bar doesn't block what is underneath… */
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  font-size: 15px;
-  line-height: 17px;
-  letter-spacing: -0.017em;
-  white-space: nowrap;
-}
-.cnav__links { display: flex; gap: 24px; }
-.cnav a { pointer-events: auto; }    /* …but the links stay clickable */
+/* ───────── Top bar: the home page's chip header (styles.css .topbar), always shown here — a case has no hero links to stand in for it ───────── */
 
 /* ───────── Type ───────── */
 .h1, .h2 {
@@ -230,10 +211,6 @@
 /* ───────── Footer: 80px of air above it on desktop (Figma), on top of the 100 block gap; the same type as on the home page ───────── */
 .cfooter { margin-top: calc(var(--f) * 80 / 354); }  /* 0 → 80 */
 
-@media (hover: hover) {
-  .cnav a:hover { opacity: .5; }
-}
-
 /* ═════════ ≥744: desktop layout ═════════ */
 @media (min-width: 744px) {
   .meta { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
@@ -253,7 +230,6 @@
 
 /* ═════════ <744: mobile ═════════ */
 @media (max-width: 743.98px) {
-  .cnav__cv { display: none; }
   .h1, .h2 { text-wrap: pretty; }      /* short measure: no one-word last line; balance split titles oddly (desktop follows the Figma breaks) */
 }
 

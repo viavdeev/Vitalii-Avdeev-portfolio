@@ -14,8 +14,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/als-hauss-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=72083f70">
-<link rel="stylesheet" href="/case.css?v=65d36967">
+<link rel="stylesheet" href="/styles.css?v=485ec02a">
+<link rel="stylesheet" href="/case.css?v=1b1a900e">
 <script>
 /* Entrance motion: hide the first screen before first paint (see the inline script at the end of the page). Skipped
    with reduced motion; removed again if that script has not started within 3 s, so the page never stays blank. */
@@ -34,12 +34,12 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d7ef0425-1556-4c00-9c58-9a2c73c998ba" data-domains="viavdeev.com,www.viavdeev.com"></script>
 </head>
 <body class="case case--wb">
-<header class="cnav">
-  <a class="cnav__home" href="/" data-ev="Back to home">Vitalii&nbsp;Avdeev</a>
-  <nav class="cnav__links" aria-label="Contacts">
+<header class="topbar topbar--case">
+  <a class="topbar__name" href="/" data-ev="Back to home">Vitalii&nbsp;Avdeev</a>
+  <nav class="topbar__end" aria-label="Contacts">
     <a href="https://www.linkedin.com/in/vitalii-avdeev" target="_blank" rel="noopener" data-umami-event="LinkedIn click" data-umami-event-place="nav">LinkedIn</a>
     <a href="mailto:vitavdee@gmail.com" data-ev="E-mail click" data-ev-place="nav">E-Mail</a>
-    <a class="cnav__cv" href="/Vitalii-Avdeev-Senior-Product-Designer-CV.pdf" target="_blank" rel="noopener" data-umami-event="CV download" data-umami-event-place="nav">Download&nbsp;CV</a>
+    <a href="/Vitalii-Avdeev-Senior-Product-Designer-CV.pdf" target="_blank" rel="noopener" data-umami-event="CV download" data-umami-event-place="nav"><span class="topbar__cv-l">Download&nbsp;CV</span><span class="topbar__cv-s">CV</span></a>
   </nav>
 </header>
 <main class="cpage">
@@ -173,7 +173,7 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
   if (!root.classList.contains('anim')) return;
   window.__motion = 1;
   const EASE = 'cubic-bezier(0.25, 0.46, 0.45, 0.94)', STEP = 100;
-  const reveal = (el, { delay = 0, blur = 10, shift = '20%', dur = 1000 } = {}) => {
+  const reveal = (el, { delay = 0, blur = 10, shift = '20%', dur = 850 } = {}) => {
     el.classList.add('r-in');
     const from = { opacity: 0, transform: `translateY(${shift})` }, to = { opacity: 1, transform: 'translateY(0)' };
     if (blur) { from.filter = `blur(${blur}px)`; to.filter = 'blur(0px)'; }
@@ -228,7 +228,7 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
     if (hero) {
       const due = metaStart + rows.length * STEP + 100;
       Promise.race([coverReady(hero), new Promise((r) => setTimeout(r, 1500))]).then(() => {
-        reveal(hero, { delay: Math.max(0, due - (performance.now() - t0)), blur: 0, shift: '24px', dur: 1100 });
+        reveal(hero, { delay: Math.max(0, due - (performance.now() - t0)), blur: 0, shift: '24px', dur: 950 });
       });
     }
     if (restore) {
