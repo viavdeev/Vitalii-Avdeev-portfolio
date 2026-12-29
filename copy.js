@@ -46,9 +46,11 @@
       // (tablet, mobile), how far the row has to slide left so the wider pill still fits
       const lw = lbl ? lbl.offsetWidth : 49;
       btn.style.setProperty('--lw', lw + 'px');
-      if (row && host && link) {
+      // only the hero menu hugs the screen's right edge; in the footer the pill simply grows to the right
+      if (row && host && link && host.classList.contains('intro__links')) {
         const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
-        const need = link.offsetWidth + gap + 8 + 16 + lw + 8;
+        const pad = parseFloat(getComputedStyle(btn).paddingLeft) || 12;   // chip: 12 on each side of the 16px icon
+        const need = link.offsetWidth + gap + pad + 16 + lw + pad;
         row.style.setProperty('--shift', Math.max(0, Math.round((need - host.clientWidth) * 10) / 10));
       }
       btn.classList.add('is-copied');

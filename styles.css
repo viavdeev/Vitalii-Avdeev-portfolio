@@ -27,6 +27,8 @@
 :root {
   --ink: #242429;
   --ink-2: #8f8fa3;     /* secondary text (hero location line) */
+  --ink-3: #d1d1e0;     /* footer clock and © (Figma 6328:151555) */
+  --chip: #f6f6f9;      /* chip buttons and the scroll header (Figma 6328:157794, 6328:147193) */
   --bg: #ffffff;
   --serif: "Times New Roman", Times, "Tinos", serif;
   --sans: "ALS Hauss", "Helvetica Neue", Arial, sans-serif;
@@ -35,7 +37,7 @@
 
   /* layout tokens (desktop / tablet defaults) */
   --pad-x: 16px;
-  --pad-top: 12px;
+  --pad-top: 6px;       /* Figma 6328:147343: the hero starts 6px from the top */
   --pad-bottom: 0px;
   --intro-gap: 160px;   /* intro → home */
   --home-top: 140px;    /* home padding-top */
@@ -71,7 +73,7 @@ img { display: block; }
   overflow-x: clip;
 }
 
-/* ───────── Intro (ALS Hauss Regular 36 / 50.7, tracking −0.252px (−0.7%) — Figma 6323:129504; mobile 28 / 39.4, same tracking) ───────── */
+/* ───────── Intro (ALS Hauss Regular 36 / 49.7, tracking −0.7% — Figma 6328:157779; mobile 28 / 38.7, same tracking) ───────── */
 .intro {
   display: flex;
   align-items: flex-start;
@@ -79,7 +81,7 @@ img { display: block; }
   gap: 140px;
   font-family: var(--display);
   font-size: 36px;
-  line-height: 50.7px;
+  line-height: 49.7px;
   font-weight: 400;
   letter-spacing: -0.007em;            /* −0.252px at 36 */
   word-break: break-word;
@@ -101,29 +103,28 @@ img { display: block; }
 /* in the hero menu the row never widens the menu (which hugs "Download CV" and sits at the right edge): the wider "Copied" pill slides the row left instead */
 .intro__links > .mailrow { width: 0; min-width: 100%; }
 
-/* copy button (Figma 6183:148097): outline 32 × 28 (icon 16, 8 padding), fills with the ink colour on hover, then on click turns
-   into the wider "✓ Copied" pill (81 × 28) — the label grows from 0 to its width while the check icon fades in over the copy icon — and
-   goes back after 2 s. Sits 2.5px above the line's centre (Figma: 5px of bottom padding in a centred box). */
+/* copy button, now a chip (Figma 6328:157788): 40 × 32, #f6f6f9, fully rounded, icon 16 with 12 / 8 padding, centred on the line.
+   Same behaviour as before: fills with the ink colour on hover, then on click turns into the wider "✓ Copied" pill — the label grows
+   from 0 to its width while the check icon fades in over the copy icon — and goes back after 2 s. */
 .copy {
   position: relative;
   flex: none;
   display: inline-flex;
   align-items: center;
-  height: 28px;
-  margin: 0 0 5px;
-  padding: 0 8px;
+  height: 32px;
+  margin: 0;
+  padding: 0 12px;
   box-sizing: border-box;
   border: 0;
-  border-radius: 2px;
-  background: transparent;
+  border-radius: 100px;
+  background: var(--chip);
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px #53535f;
   font: 550 13px/19px var(--sans);
   letter-spacing: 0;
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color .25s ease, color .25s ease, box-shadow .25s ease;
+  transition: background-color .25s ease, color .25s ease;
 }
 .copy::after { content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: max(100%, 44px); transform: translateY(-50%); }
 .copy:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
@@ -132,7 +133,7 @@ img { display: block; }
 .copy__ic .i-ok { opacity: 0; transform: scale(.55); }
 .copy__lbl { flex: none; width: 0; overflow: hidden; transition: width .4s cubic-bezier(.2, .7, .2, 1); }
 .copy__lbl > span { display: block; width: max-content; padding-left: 6px; }
-.copy:active, .copy.is-copied { background: var(--ink); color: #fff; box-shadow: inset 0 0 0 1px var(--ink); }
+.copy:active, .copy.is-copied { background: var(--ink); color: #fff; }
 .copy.is-copied .copy__lbl { width: var(--lw, 49px); }
 .copy.is-copied .i-copy { opacity: 0; transform: scale(.55); }
 .copy.is-copied .i-ok { opacity: 1; transform: none; }
@@ -140,6 +141,48 @@ img { display: block; }
 .mailrow { transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
 .mailrow.is-copied { transform: translateX(calc(-1px * var(--shift, 0))); }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ───────── Scroll header (home only; Figma desktop 6328:147193, mobile 6333:158004) ─────────
+   Chips fixed 6px from the top: the name on the left, LinkedIn / E-Mail / CV on the right (8 apart). ALS Hauss Regular 15 / 17, tracking −1.7%,
+   8 / 12 padding, #f6f6f9, fully rounded. Hidden above the screen until the hero has scrolled away, then it slides down quickly
+   (topbar.js toggles .is-shown); slides back up when the hero comes back. No bar behind the chips. */
+.topbar {
+  position: fixed;
+  top: 6px;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  transform: translateY(calc(-100% - 12px));
+  transition: transform .22s cubic-bezier(.4, 0, 1, 1);
+}
+.topbar.is-shown { transform: none; transition: transform .38s cubic-bezier(.2, .8, .2, 1); }
+.topbar__end { display: flex; gap: 8px; }
+.topbar a {
+  pointer-events: auto;
+  display: block;
+  padding: 8px 12px;
+  border-radius: 100px;
+  background: var(--chip);
+  color: var(--ink);
+  font: 400 15px/17px var(--sans);
+  letter-spacing: -0.017em;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s ease, color .2s ease;
+}
+.topbar a:active { background: var(--ink); color: #fff; }
+.topbar__cv-s { display: none; }
+@media (max-width: 743.98px) {
+  .topbar__cv-l { display: none; }
+  .topbar__cv-s { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topbar, .topbar.is-shown { transition: none; }
+}
 
 /* ───────── Home ───────── */
 .home {
@@ -170,28 +213,28 @@ img { display: block; }
 .project__cta { display: none; margin: 0; }   /* mobile only: the same button under the carousel (the header one is hidden there) */
 .dash-m { display: none; }
 
-/* "View project case" button (Figma 5982:244574 outline, 5982:244733 filled): 1px #53535f outline, 2px radius, 12px side padding (Figma 6158:119950),
-   min-height 28. It fills with the ink colour on hover / press. The outline is an inset shadow, so the two states are the same size.
-   The tap area is at least 44 px tall (Apple HIG / WCAG 2.5.5), invisible, centred on the button; no layout shift. */
+/* "View project case" chip (Figma 6328:157794): #f6f6f9, fully rounded, 8 / 12 padding, ALS Hauss Medium 13 / 19 (35px tall), on every screen size.
+   It fills with the ink colour on hover / press, as before. The tap area is at least 44 px tall (Apple HIG / WCAG 2.5.5), invisible. */
 .btn {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 28px;
-  padding: 4px 12px;
-  border-radius: 2px;
+  padding: 8px 12px;
+  border-radius: 100px;
+  font-size: 13px;
+  line-height: 19px;
   font-weight: 550;
+  letter-spacing: 0;
   white-space: nowrap;
   text-decoration: none;
   color: var(--ink);
-  background: transparent;
-  box-shadow: inset 0 0 0 1px #53535f;
-  transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+  background: var(--chip);
+  transition: background-color .2s ease, color .2s ease;
   -webkit-tap-highlight-color: transparent;
 }
 .btn::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 44px); transform: translateY(-50%); }
-.btn:active { background: var(--ink); color: #f6f6f9; box-shadow: inset 0 0 0 1px var(--ink); }
+.btn:active { background: var(--ink); color: #fff; }
 
 /* ───────── Carousel ───────── */
 .carousel {
@@ -257,9 +300,9 @@ video.box { display: block; }
 
 /* ───────── Footer (Figma desktop 6158:124108, mobile 6158:124264) ─────────
    Desktop ≥1280: one row. Left: E-Mail + copy button, Telegram, Are.na (32 apart). Middle: the live GMT−6 clock, centred in the space
-   that is left. Right: "© 2026". All ALS Hauss Regular 36 / 44.7, tracking −0.108px (Figma case footer 6323:129469); clock and © are grey.
+   that is left. Right: "© 2026". All ALS Hauss Regular 36 / 49.7, tracking −0.7% (Figma 6328:151533); clock and © are light grey #d1d1e0.
    Tablet and mobile: the links stack (E-Mail, Telegram, Are.na) and "© 2026" sits at the right of the last line; no clock.
-   Mobile is 24 / 29.8 (same proportions). */
+   Mobile is 24 / 33.1 (same proportions). */
 .footer {
   display: flex;
   align-items: flex-end;
@@ -267,8 +310,8 @@ video.box { display: block; }
   padding: 4px 0;
   font-family: var(--display);
   font-size: 36px;
-  line-height: 44.7px;
-  letter-spacing: -0.003em;   /* −0.108px */
+  line-height: 49.7px;
+  letter-spacing: -0.007em;
   white-space: nowrap;
 }
 .footer__links {
@@ -277,7 +320,7 @@ video.box { display: block; }
   flex-direction: column;
   align-items: flex-start;
 }
-.footer__clock { display: none; margin: 0; color: var(--ink-2); font-variant-numeric: tabular-nums lining-nums; text-align: center; }
+.footer__clock { display: none; margin: 0; color: var(--ink-3); font-variant-numeric: tabular-nums lining-nums; text-align: center; }
 .footer__copy {
   flex: none;
   display: flex;
@@ -285,19 +328,19 @@ video.box { display: block; }
   justify-content: flex-end;
   gap: 4px;
   margin: 0;
-  color: var(--ink-2);
+  color: var(--ink-3);
 }
 @media (min-width: 1280px) {
   .footer__links { flex-direction: row; align-items: flex-start; gap: 32px; }
   .footer__clock { display: block; flex: 1 0 0; min-width: 1px; }
+  .footer .mailrow { gap: 8px; }   /* E-Mail → copy chip: 8 in the footer, 12 in the hero */
 }
 
 /* ───────── Hover (desktop pointers only) ───────── */
 @media (hover: hover) {
   .intro a, .phead a:not(.btn), .footer a { transition: opacity .2s ease; }
   .intro a:hover, .phead a:not(.btn):hover, .footer a:hover { opacity: .5; }
-  .btn:hover { background: var(--ink); color: #f6f6f9; box-shadow: inset 0 0 0 1px var(--ink); }
-  .copy:hover { background: var(--ink); color: #fff; box-shadow: inset 0 0 0 1px var(--ink); }
+  .btn:hover, .copy:hover, .topbar a:hover { background: var(--ink); color: #fff; }
 }
 
 /* ═════════ Desktop ≥1280: HD projects (3x assets) show their slides at 1.5 × 504 = 756px, as in the Figma desktop frame.
@@ -332,7 +375,6 @@ video.box { display: block; }
   .phead__link  { grid-area: 1 / 3; margin-left: 10px; }
   .phead__tags  { grid-area: 2 / 1; min-width: 0; }
   .phead__years { grid-area: 2 / 2; min-width: 1px; }
-  .btn { font-weight: 400; line-height: 23.5px; }   /* 16 / 23.5 regular, as on the mobile frame */
   .dash-d { display: none; }
   .dash-m { display: inline; }
 }
@@ -341,7 +383,7 @@ video.box { display: block; }
 @media (max-width: 743.98px) {
   :root {
     --pad-x: 12px;
-    --pad-top: 8px;
+    --pad-top: 8px;        /* the mobile frame keeps 8 (Figma 6333:157802) */
     --pad-bottom: 4px;     /* Figma mobile frame: the page ends 4px under the footer (6158:124116) */
     --intro-gap: 10px;
     --home-top: 120px;     /* hero → first project */
@@ -349,18 +391,18 @@ video.box { display: block; }
     --project-gap: 24px;
     --k: 0.416666667; /* 210 / 504 */
   }
-  /* hero copy and its links: ALS Hauss 28 / 39.4 (the desktop 36 / 50.7 scaled to the mobile case titles' 28), tracking −0.7%, 32 apart.
-     Footer menu: 24 / 29.8, tracking −0.3%. */
+  /* hero copy and its links: ALS Hauss 28 / 38.7 (the desktop 36 / 49.7 scaled to the mobile case titles' 28), tracking −0.7%, 32 apart.
+     Footer menu: 24 / 33.1, same proportions. */
   .intro { gap: 32px; }
   .intro__text, .intro__links {
     font-size: 28px;
-    line-height: 39.4px;
+    line-height: 38.7px;
     letter-spacing: -0.007em;
   }
   .footer {
     font-size: 24px;
-    line-height: 29.8px;
-    letter-spacing: -0.003em;
+    line-height: 33.1px;
+    letter-spacing: -0.007em;
   }
   .intro__links { gap: 2px; }
   .mailrow { gap: 10px; }

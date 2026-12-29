@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/als-hauss-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=73603da5">
+<link rel="stylesheet" href="/styles.css?v=edab5150">
 <script>
 /* Entrance motion: hide the animated elements before first paint (see the inline script at the end of <body>). Skipped with reduced motion; removed
    again if the motion script has not started within 3 s, so the page never stays blank. */
@@ -31,6 +31,14 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d7ef0425-1556-4c00-9c58-9a2c73c998ba" data-domains="viavdeev.com,www.viavdeev.com"></script>
 </head>
 <body>
+<header class="topbar" aria-label="Site" aria-hidden="true" inert>
+  <a class="topbar__name" href="#">Vitalii&nbsp;Avdeev</a>
+  <nav class="topbar__end" aria-label="Contacts">
+    <a href="https://www.linkedin.com/in/vitalii-avdeev" target="_blank" rel="noopener" data-umami-event="LinkedIn click" data-umami-event-place="header">LinkedIn</a>
+    <a href="mailto:vitavdee@gmail.com" data-ev="E-mail click" data-ev-place="header">E-Mail</a>
+    <a href="/Vitalii-Avdeev-Senior-Product-Designer-CV.pdf" target="_blank" rel="noopener" data-umami-event="CV download" data-umami-event-place="header"><span class="topbar__cv-l">Download&nbsp;CV</span><span class="topbar__cv-s">CV</span></a>
+  </nav>
+</header>
 <main class="page">
 
   <!-- Intro -->
@@ -545,8 +553,9 @@ window.va('beforeSend',function(e){try{if(localStorage.getItem('notrack'))return
 </script>
 <script src="/tap-pause.js?v=f7459f66" defer></script>
 <script src="/analytics.js?v=9492ce8f" defer></script>
+<script src="/topbar.js?v=521468d0" defer></script>
 <script src="/clock.js?v=65d05eda" defer></script>
-<script src="/copy.js?v=639fef0a" defer></script>
+<script src="/copy.js?v=0799c8fd" defer></script>
 <script src="/main.js?v=d1a24b79" defer></script>
 </body>
 </html>
