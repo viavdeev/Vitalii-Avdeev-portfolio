@@ -231,7 +231,6 @@
 .cfooter { margin-top: calc(var(--f) * 80 / 354); }  /* 0 → 80 */
 
 @media (hover: hover) {
-  .cnav a { transition: opacity .2s ease; }
   .cnav a:hover { opacity: .5; }
 }
 
